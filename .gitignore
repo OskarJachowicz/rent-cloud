@@ -4,6 +4,8 @@
 .vscode/
 *.local
 
+.env
+
 # Frontend (Node + TypeScript)
 frontend/node_modules/
 frontend/dist/
