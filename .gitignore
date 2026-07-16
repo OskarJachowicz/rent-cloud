@@ -1,0 +1,18 @@
+# Narzędzia systemowe i IDE
+.DS_Store
+.idea/
+.vscode/
+*.local
+
+# Frontend (Node + TypeScript)
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.tsbuildinfo
+
+# Backend (Java / Maven)
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/*.compiled
+
+backend/uploads

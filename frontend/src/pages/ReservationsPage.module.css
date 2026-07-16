@@ -1,0 +1,453 @@
+.reservations {
+    flex: 1;
+    background: #f6f7fb;
+    padding: 3rem 4rem 5rem;
+}
+
+.header,
+.grid,
+.statusMessage,
+.errorMessage {
+    width: min(100%, 76rem);
+    margin-inline: auto;
+}
+
+.header h1 {
+    color: #162234;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 850;
+    letter-spacing: -0.03em;
+}
+
+.header p {
+    margin-top: 0.4rem;
+    color: #626977;
+    font-weight: 650;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18.5rem, 1fr));
+    gap: 1.8rem;
+    margin-top: 2rem;
+}
+
+.statusMessage,
+.errorMessage {
+    margin-top: 2rem;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    color: #424754;
+    font-weight: 700;
+    padding: 1rem 1.2rem;
+}
+
+.errorMessage {
+    border: 1px solid #f1b5b5;
+    background: #fff2f2;
+    color: #9f1d1d;
+}
+
+.card {
+    overflow: hidden;
+    border: 1px solid #d5d8df;
+    border-radius: 0.85rem;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.imageWrap {
+    position: relative;
+    aspect-ratio: 1.52;
+    overflow: hidden;
+    background: #dce5f2;
+}
+
+.imageWrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.statusBadge {
+    position: absolute;
+    top: 1.15rem;
+    left: 1.15rem;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #3b82f6;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    padding: 0.55rem 1.3rem;
+    text-transform: uppercase;
+}
+
+.pendingStatus {
+    color: #3b82f6;
+}
+
+.confirmedStatus {
+    color: #15803d;
+}
+
+.cancelledStatus {
+    color: #b91c1c;
+}
+
+.completedStatus {
+    color: #475569;
+}
+
+.cardBody {
+    padding: 1.45rem 1.35rem 1.25rem;
+}
+
+.titleRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 1rem;
+}
+
+.titleRow h2 {
+    color: #20242d;
+    font-size: 1.65rem;
+    font-weight: 850;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.titleRow strong {
+    color: #3b82f6;
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.location {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.8rem;
+    color: #535b68;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.location svg {
+    flex: 0 0 auto;
+    color: #535b68;
+    font-size: 1.2rem;
+}
+
+.dateBox {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+    border-radius: 0.7rem;
+    background: #f1f3f6;
+    padding: 0.95rem 1rem;
+}
+
+.dateBox span {
+    display: block;
+    color: #7b818d;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.dateBox time {
+    display: block;
+    margin-top: 0.25rem;
+    color: #20242d;
+    font-size: 1.05rem;
+    font-weight: 650;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4rem;
+    gap: 0.7rem;
+    margin-top: 1.2rem;
+}
+
+.reviewButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    width: 100%;
+    min-height: 3rem;
+    border: 1px solid #f59e0b;
+    border-radius: 0.55rem;
+    background: #fffbeb;
+    color: #b45309;
+    font-size: 1rem;
+    font-weight: 800;
+    margin-top: 1rem;
+}
+
+.reviewButton:hover {
+    background: #fef3c7;
+}
+
+.reviewInfo {
+    margin-top: 1rem;
+    border-radius: 0.55rem;
+    background: #eef4ff;
+    color: #0966d8;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 0.8rem 0.9rem;
+}
+
+.detailsLink,
+.messageLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.55rem;
+    font-size: 1.1rem;
+    font-weight: 750;
+    min-height: 3.35rem;
+}
+
+.detailsLink {
+    background: #3b82f6;
+    color: #ffffff;
+}
+
+.detailsLink:hover {
+    background: #2f74e2;
+}
+
+.messageLink {
+    border: 1px solid #7d8594;
+    background: #ffffff;
+    color: #20242d;
+    font-size: 1.45rem;
+}
+
+.messageLink:hover {
+    background: #eef4ff;
+}
+
+.modalBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: grid;
+    place-items: center;
+    background: rgba(15, 23, 42, 0.55);
+    padding: 1rem;
+}
+
+.reviewModal {
+    width: min(100%, 36rem);
+    border-radius: 0.85rem;
+    background: #ffffff;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+    padding: 1.35rem;
+}
+
+.modalHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.modalHeader h2 {
+    color: #162234;
+    font-size: 1.35rem;
+    font-weight: 850;
+}
+
+.modalHeader p {
+    margin-top: 0.25rem;
+    color: #626977;
+    font-weight: 700;
+}
+
+.closeButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid #d7dbe4;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    color: #20242d;
+    box-shadow: none;
+    font-size: 1.3rem;
+    padding: 0;
+}
+
+.reviewForm {
+    display: grid;
+    gap: 1.1rem;
+    margin-top: 1.2rem;
+}
+
+.ratingField {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.ratingFieldHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.ratingFieldHeader span {
+    color: #20242d;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.ratingFieldHeader strong {
+    color: #b45309;
+    font-size: 0.95rem;
+    font-weight: 900;
+}
+
+.starRow {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.starCell {
+    position: relative;
+    width: 2rem;
+    height: 2rem;
+}
+
+.starIcon {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.starBase {
+    color: #cbd5e1;
+}
+
+.starFill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    overflow: hidden;
+    color: #f59e0b;
+    white-space: nowrap;
+}
+
+.starButton {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    z-index: 1;
+}
+
+.halfStarButton {
+    left: 0;
+}
+
+.starCell .starButton:last-child {
+    right: 0;
+}
+
+.starButton:hover {
+    cursor: pointer;
+}
+
+.commentField {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.commentField span {
+    color: #20242d;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.commentField textarea {
+    min-height: 8rem;
+    border: 1px solid #d7dbe4;
+    border-radius: 0.65rem;
+    resize: vertical;
+}
+
+.modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.primaryButton,
+.secondaryButton {
+    min-height: 3rem;
+    border-radius: 999px;
+    font-weight: 800;
+    padding: 0.7rem 1.1rem;
+}
+
+.primaryButton {
+    background: #3b82f6;
+    color: #ffffff;
+}
+
+.secondaryButton {
+    border: 1px solid #cfd5e2;
+    background: #ffffff;
+    color: #263449;
+}
+
+@media (max-width: 760px) {
+    .reservations {
+        padding: 2rem 1rem 4rem;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modalActions {
+        flex-direction: column;
+    }
+
+    .modalActions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .dateBox {
+        grid-template-columns: 1fr;
+    }
+
+    .titleRow {
+        grid-template-columns: 1fr;
+    }
+
+    .titleRow strong {
+        text-align: left;
+    }
+}

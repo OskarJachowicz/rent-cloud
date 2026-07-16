@@ -1,0 +1,405 @@
+.adminPanel {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    flex: 1;
+    gap: 2rem;
+    background: #f6f7fb;
+    padding: 2.5rem 4rem 5rem;
+}
+
+.sidebar {
+    align-self: start;
+    border: 1px solid #d7dbe4;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    padding: 1.2rem;
+}
+
+.sidebar h1 {
+    margin-bottom: 1rem;
+    color: #162234;
+    font-size: 1.4rem;
+    font-weight: 850;
+    line-height: 1.2;
+}
+
+.navItem,
+.activeNavItem {
+    display: block;
+    width: 100%;
+    border-radius: 0.55rem;
+    background: transparent;
+    box-shadow: none;
+    color: #313b4d;
+    font-weight: 800;
+    margin-top: 0.35rem;
+    padding: 0.75rem 0.85rem;
+    text-align: left;
+}
+
+.navItem:hover,
+.activeNavItem {
+    background: #eef4ff;
+    box-shadow: none;
+    color: #0966d8;
+    transform: none;
+}
+
+.content {
+    min-width: 0;
+}
+
+.panelSection {
+    border: 1px solid #d7dbe4;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    padding: 1.4rem;
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.sectionHeader h2,
+.panelSection h2 {
+    color: #162234;
+    font-size: 1.55rem;
+    font-weight: 850;
+}
+
+.sectionHeader p,
+.emptyState {
+    margin-top: 0.25rem;
+    color: #626977;
+    font-weight: 650;
+}
+
+.sectionHeader span {
+    border-radius: 999px;
+    background: #eef4ff;
+    color: #0966d8;
+    font-size: 0.9rem;
+    font-weight: 850;
+    padding: 0.45rem 0.8rem;
+    white-space: nowrap;
+}
+
+.statusMessage,
+.errorMessage,
+.successMessage {
+    border-radius: 0.65rem;
+    background: #f6f7fb;
+    color: #424754;
+    font-weight: 750;
+    margin-top: 1rem;
+    padding: 0.95rem 1rem;
+}
+
+.errorMessage {
+    border: 1px solid #f1b5b5;
+    background: #fff2f2;
+    color: #9f1d1d;
+}
+
+.successMessage {
+    background: #ecfdf3;
+    color: #166534;
+}
+
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.statCard {
+    border: 1px solid #d7dbe4;
+    border-radius: 0.7rem;
+    background: #f8fafc;
+    padding: 1.1rem;
+}
+
+.statCard span {
+    display: block;
+    color: #626977;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.statCard strong {
+    display: block;
+    margin-top: 0.65rem;
+    color: #162234;
+    font-size: 1.8rem;
+    font-weight: 850;
+    line-height: 1.1;
+}
+
+.searchField {
+    display: grid;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+}
+
+.searchField span {
+    color: #626977;
+    font-size: 0.82rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.searchField input {
+    max-width: 32rem;
+    box-shadow: none;
+}
+
+.usersTableWrap {
+    overflow-x: auto;
+    border: 1px solid #d7dbe4;
+    border-radius: 0.65rem;
+}
+
+.usersTable {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 58rem;
+}
+
+.usersTable th,
+.usersTable td {
+    border-bottom: 1px solid #e3e7ef;
+    color: #263449;
+    padding: 0.9rem 1rem;
+    text-align: left;
+}
+
+.usersTable th {
+    background: #f8faff;
+    color: #626977;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.usersTable tr:last-child td {
+    border-bottom: 0;
+}
+
+.roleBadge,
+.activeStatus,
+.inactiveStatus {
+    display: inline-flex;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 850;
+    padding: 0.35rem 0.65rem;
+}
+
+.roleBadge {
+    background: #eef4ff;
+    color: #0966d8;
+}
+
+.activeStatus {
+    background: #ecfdf3;
+    color: #166534;
+}
+
+.inactiveStatus {
+    background: #fff2f2;
+    color: #9f1d1d;
+}
+
+.rowActions,
+.editActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.rowActions button,
+.editActions button {
+    box-shadow: none;
+    font-size: 0.9rem;
+    padding: 0.55rem 0.85rem;
+}
+
+.rowActions button:first-child,
+.editActions button:first-child {
+    background: #0966d8;
+    color: #ffffff;
+}
+
+.deleteButton {
+    background: #fff2f2 !important;
+    color: #9f1d1d !important;
+}
+
+.rowActions button:disabled,
+.editActions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+    transform: none;
+}
+
+.newsList {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 1rem;
+}
+
+.newsItem {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    border: 1px solid #d7dbe4;
+    border-radius: 0.65rem;
+    background: #f8faff;
+    padding: 1rem;
+}
+
+.newsItem h3 {
+    color: #162234;
+    font-size: 1.05rem;
+    font-weight: 850;
+}
+
+.newsItem p {
+    margin-top: 0.35rem;
+    color: #3f4858;
+    font-weight: 650;
+}
+
+.newsMeta {
+    display: inline-block;
+    margin-top: 0.55rem;
+    color: #626977;
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.editForm {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(8rem, 1fr)) auto;
+    gap: 0.9rem;
+    align-items: end;
+}
+
+.editForm label {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.editForm label span {
+    color: #626977;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.editForm input,
+.editForm select {
+    box-shadow: none;
+    padding: 0.65rem 0.75rem;
+}
+
+.modalBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    background: rgba(15, 23, 42, 0.42);
+    padding: 1rem;
+}
+
+.confirmDialog {
+    width: min(100%, 27rem);
+    border: 1px solid #d7dbe4;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22);
+    padding: 1.35rem;
+}
+
+.confirmDialog h3 {
+    color: #162234;
+    font-size: 1.25rem;
+    font-weight: 850;
+}
+
+.confirmDialog p {
+    margin-top: 0.65rem;
+    color: #4d586b;
+    font-weight: 650;
+}
+
+.confirmActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+}
+
+.confirmActions button {
+    box-shadow: none;
+}
+
+.confirmActions button:last-child {
+    border: 1px solid #cfd5e2;
+    background: #ffffff;
+    color: #263449;
+}
+
+@media (max-width: 900px) {
+    .adminPanel {
+        grid-template-columns: 1fr;
+        padding: 1.5rem 1rem 4rem;
+    }
+
+    .sidebar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .sidebar h1 {
+        width: 100%;
+    }
+
+    .navItem,
+    .activeNavItem {
+        width: auto;
+        margin-top: 0;
+    }
+
+    .editForm {
+        grid-template-columns: 1fr;
+    }
+
+    .newsItem {
+        flex-direction: column;
+    }
+
+    .statsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .statsGrid {
+        grid-template-columns: 1fr;
+    }
+}

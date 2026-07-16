@@ -1,0 +1,700 @@
+.discover {
+    flex: 1;
+    padding: 2.1rem 4rem 6rem;
+    background: #f6f7fb;
+}
+
+.heroRow {
+    display: grid;
+    grid-template-columns: minmax(18rem, 1fr) minmax(38rem, 54rem);
+    align-items: center;
+    gap: 2rem;
+    max-width: 92rem;
+}
+
+.heroRow h1 {
+    color: #050608;
+    font-size: clamp(2.3rem, 4vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+.searchPanel {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1.2fr) minmax(7.5rem, 0.9fr) minmax(7.5rem, 0.9fr) minmax(8.75rem, 1fr) auto auto;
+    align-items: center;
+    border: 1px solid #cfd3dc;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(33, 49, 69, 0.08);
+    padding: 0.55rem 0.6rem 0.55rem 1.9rem;
+}
+
+.searchField {
+    min-width: 0;
+    padding: 0.1rem 1.55rem 0.1rem 0;
+}
+
+.searchField + .searchField {
+    border-left: 1px solid #d9dde5;
+    padding-left: 1.55rem;
+}
+
+.searchLabel {
+    display: block;
+    color: #535866;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.searchField input {
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #1e222a;
+    font-size: 1.05rem;
+    font-weight: 800;
+    padding: 0.12rem 0 0;
+}
+
+.searchField input::placeholder {
+    color: #1e222a;
+    opacity: 1;
+}
+
+.searchField input:focus {
+    box-shadow: none;
+}
+
+.dateField,
+.dateField input {
+    cursor: pointer;
+}
+
+.dateField {
+    position: relative;
+    border-radius: 0.85rem;
+    transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.dateField:hover,
+.dateField:focus-within {
+    background: #eef4ff;
+    box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.16);
+}
+
+.dateField::after {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.32rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    border: 2px solid #3b82f6;
+    border-radius: 0.25rem;
+    background:
+        linear-gradient(#3b82f6, #3b82f6) 0 0.22rem / 100% 2px no-repeat,
+        linear-gradient(#3b82f6, #3b82f6) 0.22rem 0 / 2px 0.28rem no-repeat,
+        linear-gradient(#3b82f6, #3b82f6) calc(100% - 0.22rem) 0 / 2px 0.28rem no-repeat,
+        #ffffff;
+    content: '';
+    pointer-events: none;
+}
+
+.dateValue {
+    display: block;
+    overflow: hidden;
+    max-width: calc(100% - 1.7rem);
+    color: #1e222a;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.35;
+    padding-top: 0.12rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dateInput {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+
+.dateInput::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+}
+
+.advancedFilterButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 3.25rem;
+    border-radius: 999px;
+    background: #eef4ff;
+    box-shadow: none;
+    color: #1f4f98;
+    font-size: 0.95rem;
+    font-weight: 850;
+    padding: 0 1rem;
+}
+
+.advancedFilterButton:hover {
+    background: #dbeafe;
+    box-shadow: none;
+}
+
+.filterButton {
+    display: grid;
+    width: 3.25rem;
+    height: 3.25rem;
+    place-items: center;
+    border-radius: 999px;
+    background: #3b82f6;
+    box-shadow: none;
+    color: #ffffff;
+    font-size: 1.45rem;
+    line-height: 1;
+    padding: 0;
+}
+
+.filterButton:hover {
+    background: #2f74e2;
+    box-shadow: none;
+}
+
+.filterModalBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    background: rgba(15, 23, 42, 0.36);
+    padding: 1rem;
+}
+
+.filterModal {
+    width: min(100%, 34rem);
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 22px 55px rgba(15, 23, 42, 0.26);
+    padding: 1.25rem;
+}
+
+.filterModalHeader,
+.filterModalActions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.filterModalHeader h2 {
+    color: #111827;
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+
+.closeFilterButton {
+    display: grid;
+    width: 2.4rem;
+    height: 2.4rem;
+    place-items: center;
+    border-radius: 999px;
+    background: #f3f4f6;
+    box-shadow: none;
+    color: #111827;
+    font-size: 1.25rem;
+    padding: 0;
+}
+
+.filterModalGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.2rem;
+}
+
+.filterModalGrid label {
+    display: grid;
+    gap: 0.4rem;
+    color: #252a33;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.filterModalGrid input {
+    min-height: 2.75rem;
+    border: 1px solid #cfd3dc;
+    border-radius: 0.55rem;
+    background: #ffffff;
+    color: #1e222a;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 0.65rem 0.75rem;
+}
+
+.filterModalActions {
+    margin-top: 1.35rem;
+}
+
+.clearFilterButton,
+.applyFilterButton {
+    border-radius: 0.55rem;
+    box-shadow: none;
+    font-size: 0.95rem;
+    font-weight: 850;
+    padding: 0.75rem 1rem;
+}
+
+.clearFilterButton {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+.applyFilterButton {
+    background: #3b82f6;
+    color: #ffffff;
+}
+
+.applyFilterButton:hover {
+    background: #2f74e2;
+    box-shadow: none;
+}
+
+.categorySortRow {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: 92rem;
+    margin-top: 1.9rem;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    flex: 1;
+    order: 1;
+}
+
+.categoryPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 2.5rem;
+    border: 1px solid #c8ccd6;
+    border-radius: 999px;
+    background: #f8f9fc;
+    box-shadow: none;
+    color: #252a33;
+    font-size: 0.95rem;
+    font-weight: 750;
+    padding: 0.6rem 1.1rem;
+}
+
+.categoryPill:hover {
+    border-color: #374151;
+}
+
+.activeCategory {
+    background-color: #3b82f6;
+    color: white;
+    border-color: #3b82f6;
+}
+
+.activeCategory:hover {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+    gap: 1.8rem 2rem;
+    max-width: 92rem;
+    margin-top: 3.9rem;
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    max-width: 92rem;
+    margin-top: 1.75rem;
+}
+
+.pageButton {
+    min-width: 2.8rem;
+    border: 1px solid #c8ccd6;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: none;
+    color: #252a33;
+    font-size: 0.95rem;
+    font-weight: 750;
+    padding: 0.7rem 1rem;
+}
+
+.pageButton:hover:not(:disabled) {
+    border-color: #3b82f6;
+    color: #1f4f98;
+}
+
+.pageButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.activePageButton {
+    border-color: #3b82f6;
+    background: #3b82f6;
+    color: #ffffff;
+}
+
+.statusMessage,
+.errorMessage {
+    max-width: 92rem;
+    margin-top: 3rem;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    color: #424754;
+    font-weight: 650;
+    padding: 1rem 1.2rem;
+}
+
+.errorMessage {
+    border: 1px solid #f1b5b5;
+    background: #fff2f2;
+    color: #9f1d1d;
+}
+
+.validationMessage {
+    max-width: 47rem;
+    margin: 0.9rem 0 0 auto;
+    border-radius: 0.55rem;
+    background: #fff7ed;
+    color: #9a3412;
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 0.75rem 1rem;
+}
+
+.sortBar {
+    display: flex;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    order: 2;
+}
+
+.sortDropdown {
+    position: relative;
+}
+
+.sortButton {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.65rem;
+    overflow: hidden;
+    border: 1px solid #c8ccd6;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.activeSortButton {
+    border-color: #3b82f6;
+    background: #eef4ff;
+}
+
+.sortMenuButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.65rem;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+    color: #252a33;
+    font-size: 0.95rem;
+    font-weight: 800;
+    padding: 0 1rem;
+}
+
+.sortMenuButton:hover {
+    background: transparent;
+    box-shadow: none;
+}
+
+.clearSortButton {
+    display: grid;
+    width: 2.35rem;
+    min-height: 2.65rem;
+    place-items: center;
+    border-left: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #1f4f98;
+    font-size: 1.05rem;
+    padding: 0;
+}
+
+.clearSortButton:hover {
+    background: #dbeafe;
+    box-shadow: none;
+}
+
+.sortMenu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 20;
+    display: grid;
+    min-width: 15rem;
+    overflow: hidden;
+    border: 1px solid #d7dbe4;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.16);
+    padding: 0.35rem;
+}
+
+.sortMenu button {
+    width: 100%;
+    border-radius: 0.55rem;
+    background: transparent;
+    box-shadow: none;
+    color: #252a33;
+    font-size: 0.95rem;
+    font-weight: 750;
+    padding: 0.75rem 0.85rem;
+    text-align: left;
+}
+
+.sortMenu button:hover,
+.activeSortOption {
+    background: #eef4ff;
+    color: #1f4f98;
+    box-shadow: none;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #d5d8df;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    cursor: pointer;
+    transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.card:hover,
+.card:focus-visible {
+    border-color: #b7c5dc;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.imageWrap {
+    position: relative;
+    aspect-ratio: 1.33;
+    overflow: hidden;
+    background: #dce5f2;
+}
+
+.imageWrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.imagePlaceholder {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    background:
+        linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(15, 95, 191, 0.08)),
+        #dce5f2;
+    color: #1f4f98;
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.badge {
+    position: absolute;
+    bottom: 1.15rem;
+    left: 1.25rem;
+    border-radius: 0.25rem;
+    background: #3b82f6;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    padding: 0.55rem 0.8rem;
+    text-transform: uppercase;
+}
+
+.favoriteButton {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    width: 2.7rem;
+    height: 2.7rem;
+    place-items: center;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: none;
+    color: #ffffff;
+    font-size: 1.65rem;
+    line-height: 1;
+    padding: 0;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+}
+
+.favoriteButton:hover {
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: none;
+    transform: none;
+}
+
+.cardBody {
+    padding: 1.15rem 1.2rem 1.2rem;
+}
+
+.titleRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.9rem;
+}
+
+.titleRow h2 {
+    overflow-wrap: anywhere;
+    color: #17191f;
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+}
+
+.rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: #17191f;
+    font-size: 1rem;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.rating svg {
+    color: #3b82f6;
+    font-size: 1.25rem;
+}
+
+.cardBody p {
+    margin-top: 0.55rem;
+    color: #60636d;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.priceRow {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: end;
+    gap: 0.25rem;
+    margin-top: 1.4rem;
+}
+
+.priceRow strong {
+    color: #030407;
+    font-size: 1.55rem;
+    line-height: 1;
+}
+
+.priceRow span {
+    color: #424754;
+    font-size: 0.95rem;
+}
+
+.detailsButton {
+    border-radius: 0.5rem;
+    background: #3b82f6;
+    box-shadow: none;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 800;
+    padding: 0.75rem 1.25rem;
+}
+
+.card:hover .detailsButton {
+    background: #2f74e2;
+    box-shadow: none;
+}
+
+@media (max-width: 1120px) {
+    .heroRow {
+        grid-template-columns: 1fr;
+    }
+
+    .searchPanel {
+        max-width: 48rem;
+    }
+}
+
+@media (max-width: 760px) {
+    .discover {
+        padding: 1.5rem 1rem 4rem;
+    }
+
+    .searchPanel {
+        grid-template-columns: 1fr;
+        border-radius: 1.25rem;
+        padding: 1rem;
+    }
+
+    .searchField,
+    .searchField + .searchField {
+        border-left: 0;
+        border-top: 1px solid #d9dde5;
+        padding: 0.8rem 0;
+    }
+
+    .searchField:first-child {
+        border-top: 0;
+        padding-top: 0;
+    }
+
+    .filterButton {
+        width: 100%;
+        height: 2.8rem;
+        margin-top: 0.35rem;
+    }
+
+    .advancedFilterButton {
+        width: 100%;
+        min-height: 2.8rem;
+        margin-top: 0.35rem;
+    }
+
+    .filterModalGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        max-width: 30rem;
+        margin-top: 2rem;
+    }
+}

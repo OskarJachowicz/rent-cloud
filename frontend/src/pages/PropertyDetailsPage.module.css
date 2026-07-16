@@ -1,0 +1,783 @@
+.details {
+    flex: 1;
+    background: #f6f7fb;
+    color: #162234;
+    padding: 5.5rem 4rem 2.5rem;
+}
+
+.loadingState,
+.errorState {
+    width: min(100%, 72.5rem);
+    margin-inline: auto;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    color: #424754;
+    font-weight: 700;
+    padding: 1rem 1.2rem;
+}
+
+.errorState {
+    border: 1px solid #f1b5b5;
+    background: #fff2f2;
+    color: #9f1d1d;
+}
+
+.heading,
+.gallery,
+.contentGrid,
+.reviews,
+.mapSection {
+    width: min(100%, 72.5rem);
+    margin-inline: auto;
+}
+
+.heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+}
+
+.titleRowTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+.titleRowTop h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    line-height: 1.2;
+    color: #111827;
+    flex: 1;
+}
+
+.saveButton {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #ffffff;
+    border: 1px solid #cfd5e2;
+    color: #263449;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.6rem 1rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    flex-shrink: 0;
+}
+
+.saveButton:hover {
+    background: #f8fafc;
+    border-color: #a0aec0;
+}
+
+.activeSaveButton {
+    color: #d63b62;
+    border-color: #ffb3c0;
+    background: #fff1f4;
+}
+
+.activeSaveButton:hover {
+    background: #ffe5ea;
+    border-color: #ff859b;
+}
+
+@media (max-width: 640px) {
+    .titleRowTop {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+.metaRow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    color: #4b5563;
+    flex-wrap: wrap;
+}
+
+.metaRow span,
+.saveButton,
+.priceHeader span,
+.textButton,
+.review h2,
+.guarantee {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.metaRow svg,
+.priceHeader svg,
+.reviews h2 svg {
+    color: #0966d8;
+    fill: #0966d8;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: 2.05fr 1fr 1fr;
+    grid-template-rows: repeat(2, minmax(10rem, 15rem));
+    gap: 1rem;
+    margin-top: 1.8rem;
+}
+
+.gallery img,
+.galleryPlaceholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 0.7rem;
+}
+
+.gallery img {
+    object-fit: cover;
+}
+
+.galleryPlaceholder {
+    display: grid;
+    place-items: center;
+    background: #e9eef7;
+    color: #667085;
+    font-weight: 850;
+    gap: 0.45rem;
+}
+
+.galleryPlaceholder svg {
+    color: #0966d8;
+    font-size: 1.7rem;
+}
+
+.heroImage {
+    grid-row: span 2;
+}
+
+.galleryTile {
+    position: relative;
+}
+
+.galleryTile button {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border-radius: 0.45rem;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+    color: #1b2637;
+    padding: 0.65rem 0.9rem;
+}
+
+.galleryModalBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: grid;
+    place-items: center;
+    background: rgba(15, 23, 42, 0.78);
+    padding: 1.5rem;
+}
+
+.galleryModal {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: min(100%, 68rem);
+    max-height: min(92vh, 54rem);
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 24px 72px rgba(0, 0, 0, 0.32);
+    padding: 1rem;
+}
+
+.galleryModalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.galleryModalHeader strong {
+    color: #1b2637;
+    font-size: 0.95rem;
+    font-weight: 850;
+}
+
+.galleryModalHeader button,
+.galleryModalNav {
+    display: inline-grid;
+    place-items: center;
+    border-radius: 999px;
+    background: #eef4ff;
+    box-shadow: none;
+    color: #1b2637;
+    padding: 0;
+}
+
+.galleryModalHeader button {
+    width: 2rem;
+    height: 2rem;
+}
+
+.galleryModalImageWrap {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 0;
+}
+
+.galleryModalImageWrap img {
+    width: 100%;
+    max-height: 68vh;
+    border-radius: 0.6rem;
+    object-fit: contain;
+    background: #0f172a;
+}
+
+.galleryModalNav {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.25rem;
+}
+
+.galleryModalHeader button:hover,
+.galleryModalNav:hover,
+.galleryThumbnail:hover,
+.activeGalleryThumbnail:hover {
+    background: #dceaff;
+    box-shadow: none;
+    transform: none;
+}
+
+.galleryThumbnails {
+    display: flex;
+    gap: 0.6rem;
+    overflow-x: auto;
+    margin-top: 0.9rem;
+    padding-bottom: 0.2rem;
+}
+
+.galleryThumbnail,
+.activeGalleryThumbnail {
+    flex: 0 0 5rem;
+    height: 4rem;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 0.45rem;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+}
+
+.activeGalleryThumbnail {
+    border-color: #0966d8;
+}
+
+.galleryThumbnail img,
+.activeGalleryThumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.contentGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16.5rem;
+    align-items: start;
+    gap: 3rem;
+    margin-top: 2.2rem;
+}
+
+.mainContent > section,
+.reviews,
+.mapSection {
+    border-top: 1px solid #d6dbe5;
+    padding-top: 2rem;
+}
+
+.hostSection {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    border-top: 0;
+    padding-bottom: 1.8rem;
+}
+
+.hostSection h2,
+.section h2,
+.reviews h2,
+.mapSection h2 {
+    color: #1a273a;
+    font-size: 1.35rem;
+    font-weight: 850;
+    letter-spacing: -0.01em;
+}
+
+.hostSection p,
+.section p,
+.feature p,
+.review p,
+.chargeNote {
+    color: #5d6675;
+    font-size: 0.98rem;
+}
+
+.hostAvatar {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.review img {
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 999px;
+    object-fit: cover;
+}
+
+.hostAvatar {
+    display: grid;
+    width: 3.6rem;
+    height: 3.6rem;
+    place-items: center;
+    border-radius: 999px;
+    background: #eef4ff;
+    color: #0966d8;
+    font-weight: 900;
+}
+
+.hostAvatar span {
+    position: absolute;
+    right: -0.2rem;
+    bottom: -0.15rem;
+    display: grid;
+    width: 1.15rem;
+    height: 1.15rem;
+    place-items: center;
+    border: 2px solid #ffffff;
+    border-radius: 999px;
+    background: #0966d8;
+    color: #ffffff;
+    font-size: 0.72rem;
+}
+
+.featureList {
+    display: grid;
+    gap: 1.15rem;
+    padding-bottom: 2rem;
+}
+
+.feature {
+    display: grid;
+    grid-template-columns: 1.6rem minmax(0, 1fr);
+    gap: 0.8rem;
+}
+
+.feature > span,
+.amenity span {
+    color: #0966d8;
+    font-size: 1.35rem;
+}
+
+.feature h3 {
+    color: #253248;
+    font-size: 1rem;
+    font-weight: 850;
+}
+
+.section {
+    display: grid;
+    gap: 1rem;
+    padding-bottom: 2rem;
+}
+
+.textButton {
+    width: max-content;
+    background: transparent;
+    box-shadow: none;
+    color: #0966d8;
+    font-weight: 850;
+    padding: 0;
+}
+
+.textButton:hover {
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+.amenities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 2rem;
+}
+
+.amenity {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: #394354;
+    font-weight: 650;
+}
+
+.outlineButton {
+    width: max-content;
+    border: 1px solid #8d97aa;
+    background: transparent;
+    box-shadow: none;
+    color: #253248;
+    padding: 0.75rem 1.5rem;
+}
+
+.bookingCard {
+    position: sticky;
+    top: 1.5rem;
+    border: 1px solid #d1d7e4;
+    border-radius: 1rem;
+    background: #ffffff;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.09);
+    padding: 1.4rem;
+}
+
+.priceHeader {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.7rem;
+    margin-bottom: 1.1rem;
+}
+
+.priceHeader strong {
+    color: #152238;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.priceHeader span {
+    color: #4e5869;
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.bookingFields {
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow: hidden;
+    border: 1px solid #cfd5e2;
+    border-radius: 0.65rem;
+}
+
+.bookingFields label {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.75rem;
+}
+
+.bookingFields label + label {
+    border-top: 1px solid #cfd5e2;
+}
+
+.bookingFields span {
+    color: #263449;
+    font-size: 0.72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.bookingFields input {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #5d6675;
+    padding: 0;
+}
+
+.bookingFields input:focus {
+    box-shadow: none;
+}
+
+.guestsField {
+    position: relative;
+}
+
+.guestsField svg {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.85rem;
+}
+
+.bookButton {
+    width: 100%;
+    margin-top: 1rem;
+    border-radius: 0.55rem;
+    background: #0966d8;
+    box-shadow: none;
+    padding: 0.95rem;
+}
+
+.bookButton:hover {
+    background: #075cc3;
+}
+
+.bookButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+    transform: none;
+}
+
+.bookingError,
+.bookingHint,
+.bookingSuccess {
+    margin-top: 0.85rem;
+    border-radius: 0.5rem;
+    font-size: 0.86rem;
+    font-weight: 800;
+    padding: 0.75rem 0.85rem;
+}
+
+.bookingError {
+    background: #fff2f2;
+    color: #9f1d1d;
+}
+
+.bookingHint {
+    background: #fff7ed;
+    color: #9a3412;
+}
+
+.bookingSuccess {
+    background: #ecfdf3;
+    color: #166534;
+}
+
+.chargeNote {
+    margin-top: 0.8rem;
+    text-align: center;
+}
+
+.priceBreakdown {
+    display: grid;
+    gap: 0.85rem;
+    margin: 1.3rem 0 0;
+}
+
+.priceBreakdown div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #4d586b;
+    font-weight: 750;
+}
+
+.priceBreakdown dt {
+    text-decoration: underline;
+}
+
+.priceBreakdown dd {
+    margin: 0;
+}
+
+.totalRow {
+    margin-top: 0.6rem;
+    border-top: 1px solid #d6dbe5;
+    padding-top: 1rem;
+    color: #172337 !important;
+    font-size: 1.2rem;
+    font-weight: 900 !important;
+}
+
+.guarantee {
+    margin-top: 1.25rem;
+    border-radius: 0.45rem;
+    background: #e9f1ff;
+    color: #4e5869;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.8rem;
+}
+
+.guarantee svg {
+    flex: 0 0 auto;
+    color: #0966d8;
+}
+
+.debugId {
+    display: block;
+    margin-top: 0.75rem;
+    color: #96a0b1;
+    font-size: 0.72rem;
+    text-align: center;
+}
+
+.reviews {
+    margin-top: 2.7rem;
+}
+
+.reviews h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.reviewGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5rem;
+    margin: 2rem 0;
+}
+
+.review header {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.review img {
+    width: 3rem;
+    height: 3rem;
+}
+
+.review h3 {
+    color: #253248;
+    font-size: 0.9rem;
+    font-weight: 900;
+}
+
+.review span {
+    color: #6c7585;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.mapSection {
+    margin-top: 3.2rem;
+}
+
+.mapFrame {
+    position: relative;
+    overflow: hidden;
+    margin-top: 1.7rem;
+    border-radius: 0.5rem;
+    aspect-ratio: 2.4;
+    background: #d6dbe5;
+}
+
+.map {
+    width: 100%;
+    height: 100%;
+}
+
+.mapFallback {
+    display: grid;
+    height: 100%;
+    place-items: center;
+    background: #e9eef7;
+    color: #4d586b;
+    font-weight: 800;
+    gap: 0.6rem;
+    text-align: center;
+}
+
+.mapFallback svg {
+    color: #0966d8;
+    font-size: 2rem;
+}
+
+:global(.property-map-marker) {
+    display: grid;
+    place-items: center;
+}
+
+:global(.property-map-marker span) {
+    position: relative;
+    display: block;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0.25rem solid #ffffff;
+    border-radius: 999px 999px 999px 0;
+    background: #0966d8;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+    transform: rotate(-45deg);
+}
+
+:global(.property-map-marker span::after) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.58rem;
+    height: 0.58rem;
+    border-radius: 999px;
+    background: #ffffff;
+    content: '';
+    transform: translate(-50%, -50%);
+}
+
+:global(.leaflet-container) {
+    font-family: var(--font-family-base);
+}
+
+:global(.leaflet-popup-content-wrapper) {
+    border-radius: 0.5rem;
+    color: #142237;
+}
+
+@media (max-width: 980px) {
+    .details {
+        padding: 3rem 1.25rem;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+    }
+
+    .heroImage {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        aspect-ratio: 1.8;
+    }
+
+    .contentGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .bookingCard {
+        position: static;
+        max-width: 28rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .heading {
+        display: grid;
+    }
+
+    .gallery,
+    .amenities,
+    .reviewGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery img,
+    .galleryTile {
+        aspect-ratio: 1.45;
+    }
+
+    .contentGrid {
+        gap: 2rem;
+    }
+
+    .mapFrame {
+        aspect-ratio: 1.15;
+    }
+}

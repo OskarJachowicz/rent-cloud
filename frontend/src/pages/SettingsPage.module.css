@@ -1,0 +1,133 @@
+.settings {
+    flex: 1;
+    width: min(100% - 2rem, 62rem);
+    margin: 0 auto;
+    padding: 3rem 0 4rem;
+}
+
+.headerBlock {
+    margin-bottom: 2rem;
+}
+
+.eyebrow {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: #3b82f6;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.section {
+    border: 1px solid #d7dbe4;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    padding: 1.4rem;
+}
+
+.section > h2 {
+    margin-bottom: 1.2rem;
+    color: #17191f;
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.subsections {
+    display: grid;
+    gap: 1.35rem;
+}
+
+.subsection {
+    display: grid;
+    gap: 1rem;
+}
+
+.subsection + .subsection {
+    border-top: 1px solid #e5e7ef;
+    padding-top: 1.35rem;
+}
+
+.subsection h2,
+.subsection h3 {
+    color: #2b303b;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.form {
+    display: grid;
+    gap: 1rem;
+}
+
+.field {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.field span {
+    color: #535866;
+    font-size: 0.88rem;
+    font-weight: 750;
+}
+
+.field input {
+    border-color: #cfd3dc;
+    box-shadow: none;
+    font-weight: 650;
+}
+
+.form button {
+    justify-self: start;
+    border-radius: 0.5rem;
+    background: #3b82f6;
+    box-shadow: none;
+    font-weight: 800;
+    padding: 0.75rem 1.25rem;
+}
+
+.form button:hover {
+    background: #2f74e2;
+    box-shadow: none;
+}
+
+.form button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.success,
+.error {
+    border-radius: 0.5rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 0.75rem 0.9rem;
+}
+
+.success {
+    background: #ecfdf3;
+    color: #166534;
+}
+
+.error {
+    background: #fff2f2;
+    color: #9f1d1d;
+}
+
+@media (max-width: 780px) {
+    .settings {
+        width: min(100% - 1rem, 34rem);
+        padding-block: 2rem 3rem;
+    }
+
+    .sections {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,672 @@
+.hostPanel {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    flex: 1;
+    gap: 2rem;
+    background: #f6f7fb;
+    padding: 2.5rem 4rem 5rem;
+}
+
+.sidebar {
+    align-self: start;
+    border: 1px solid #d7dbe4;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    padding: 1.2rem;
+}
+
+.sidebar h1 {
+    margin-bottom: 1rem;
+    color: #162234;
+    font-size: 1.4rem;
+    font-weight: 850;
+    line-height: 1.2;
+}
+
+.navItem,
+.activeNavItem {
+    display: block;
+    width: 100%;
+    border-radius: 0.55rem;
+    background: transparent;
+    box-shadow: none;
+    color: #313b4d;
+    font-weight: 800;
+    margin-top: 0.35rem;
+    padding: 0.75rem 0.85rem;
+    text-align: left;
+}
+
+.navItem:hover,
+.activeNavItem {
+    background: #eef4ff;
+    box-shadow: none;
+    color: #0966d8;
+    transform: none;
+}
+
+.content {
+    min-width: 0;
+}
+
+.panelSection {
+    min-height: 18rem;
+    border: 1px solid #d7dbe4;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    padding: 1.4rem;
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.panelSection h2 {
+    color: #162234;
+    font-size: 1.55rem;
+    font-weight: 850;
+}
+
+.panelSection p {
+    margin-top: 0.35rem;
+    color: #626977;
+    font-weight: 650;
+}
+
+.addOfferButton {
+    flex: 0 0 auto;
+    border-radius: 999px;
+    background: #0966d8;
+    color: #ffffff;
+    font-weight: 850;
+    padding: 0.75rem 1rem;
+}
+
+.addOfferButton:hover {
+    background: #075cc3;
+    box-shadow: none;
+    transform: none;
+}
+
+.statusMessage,
+.errorMessage {
+    border-radius: 0.65rem;
+    background: #f6f7fb;
+    color: #424754;
+    font-weight: 750;
+    margin-top: 1rem;
+    padding: 0.95rem 1rem;
+}
+
+.errorMessage {
+    border: 1px solid #f1b5b5;
+    background: #fff2f2;
+    color: #9f1d1d;
+}
+
+.dashboardGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.dashboardMetric {
+    border: 1px solid #d7dbe4;
+    border-radius: 0.7rem;
+    background: #f8fafc;
+    padding: 1.1rem;
+}
+
+.dashboardMetric span {
+    display: block;
+    color: #626977;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.dashboardMetric strong {
+    display: block;
+    margin-top: 0.65rem;
+    color: #162234;
+    font-size: 1.8rem;
+    font-weight: 850;
+    line-height: 1.1;
+}
+
+.reservationsList {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.reservationCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid #d7dbe4;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    padding: 1rem;
+}
+
+.reservationEyebrow {
+    display: block;
+    color: #626977;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.reservationCard h3 {
+    margin-top: 0.25rem;
+    color: #20242d;
+    font-size: 1.15rem;
+    font-weight: 850;
+}
+
+.reservationCard p {
+    margin-top: 0.35rem;
+}
+
+.reservationMeta {
+    display: grid;
+    justify-items: end;
+    gap: 0.45rem;
+}
+
+.reservationMeta strong {
+    color: #162234;
+    font-size: 1.2rem;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.bookingStatus {
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    padding: 0.45rem 0.7rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.pendingStatus {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.confirmedStatus {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.cancelledStatus {
+    background: #fee2e2;
+    color: #9f1d1d;
+}
+
+.completedStatus {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.reservationActions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, auto));
+    gap: 0.55rem;
+}
+
+.acceptBookingButton,
+.rejectBookingButton {
+    min-height: 2.75rem;
+    border-radius: 0.55rem;
+    box-shadow: none;
+    font-size: 0.95rem;
+    font-weight: 850;
+    padding: 0.7rem 0.9rem;
+}
+
+.acceptBookingButton {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+.acceptBookingButton:hover {
+    background: #15803d;
+    box-shadow: none;
+}
+
+.rejectBookingButton {
+    border: 1px solid #f1b5b5;
+    background: #fff2f2;
+    color: #9f1d1d;
+}
+
+.rejectBookingButton:hover {
+    background: #fee2e2;
+    box-shadow: none;
+}
+
+.acceptBookingButton:disabled,
+.rejectBookingButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.offersGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18.5rem, 1fr));
+    gap: 1.8rem;
+    margin-top: 1.5rem;
+}
+
+.offerCard {
+    overflow: hidden;
+    border: 1px solid #d5d8df;
+    border-radius: 0.85rem;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.offerImageWrap {
+    position: relative;
+    aspect-ratio: 1.52;
+    overflow: hidden;
+    background: #dce5f2;
+}
+
+.offerImageWrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.offerStatusBadge {
+    position: absolute;
+    top: 1.15rem;
+    left: 1.15rem;
+    border-radius: 999px;
+    background: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    padding: 0.55rem 1.3rem;
+    text-transform: uppercase;
+}
+
+.availableStatus {
+    color: #166534;
+}
+
+.unavailableStatus {
+    color: #9f1d1d;
+}
+
+.offerCardBody {
+    padding: 1.45rem 1.35rem 1.25rem;
+}
+
+.offerTitleRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 1rem;
+}
+
+.offerTitleRow h3 {
+    color: #20242d;
+    font-size: 1.65rem;
+    font-weight: 850;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.offerTitleRow strong {
+    color: #3b82f6;
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.offerLocation {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.8rem;
+    color: #535b68;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.offerLocation svg {
+    flex: 0 0 auto;
+    color: #535b68;
+    font-size: 1.2rem;
+}
+
+.offerDetailsBox {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+    border-radius: 0.7rem;
+    background: #f1f3f6;
+    padding: 0.95rem 1rem;
+}
+
+.offerDetailsBox span {
+    display: block;
+    color: #7b818d;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.offerDetailsBox strong {
+    display: block;
+    margin-top: 0.25rem;
+    color: #20242d;
+    font-size: 1.05rem;
+    font-weight: 650;
+}
+
+.offerActions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4rem;
+    gap: 0.7rem;
+    margin-top: 1.2rem;
+}
+
+.offerDetailsLink,
+.offerCalendarButton,
+.offerDeleteButton,
+.offerEditButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.35rem;
+    border-radius: 0.55rem;
+    box-shadow: none;
+    font-size: 1.1rem;
+    font-weight: 750;
+}
+
+.offerCalendarButton {
+    border: 1px solid #0966d8;
+    background: #eef4ff;
+    color: #0966d8;
+    grid-column: 1;
+    gap: 0.4rem;
+}
+
+.offerCalendarButton:hover {
+    background: #dbeafe;
+    box-shadow: none;
+    transform: none;
+}
+
+.offerDetailsLink {
+    background: #3b82f6;
+    color: #ffffff;
+}
+
+.offerDetailsLink:hover {
+    background: #2f74e2;
+}
+
+.offerEditButton {
+    border: 1px solid #7d8594;
+    background: #ffffff;
+    color: #20242d;
+    font-size: 1.45rem;
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0;
+}
+
+.offerDeleteButton {
+    border: 1px solid #f1b5b5;
+    background: #fff2f2;
+    color: #9f1d1d;
+    font-size: 1.45rem;
+    grid-column: 2;
+    grid-row: 2;
+    padding: 0;
+}
+
+.offerDeleteButton:hover {
+    background: #fee2e2;
+    box-shadow: none;
+    transform: none;
+}
+
+.offerDeleteButton:disabled {
+    cursor: progress;
+    opacity: 0.65;
+}
+
+.offerEditButton:hover {
+    background: #eef4ff;
+    box-shadow: none;
+    transform: none;
+}
+
+.modalBackdrop {
+    position: fixed;
+    z-index: 80;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(15, 23, 42, 0.55);
+    padding: 1rem;
+}
+
+.calendarModal {
+    width: min(42rem, 100%);
+    max-height: min(44rem, 92vh);
+    overflow: auto;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+    padding: 1.35rem;
+}
+
+.calendarHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.calendarHeader h3 {
+    color: #162234;
+    font-size: 1.35rem;
+    font-weight: 850;
+}
+
+.calendarHeader p {
+    margin-top: 0.25rem;
+    color: #626977;
+    font-weight: 700;
+}
+
+.closeModalButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid #d7dbe4;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    color: #20242d;
+    box-shadow: none;
+    font-size: 1.3rem;
+    padding: 0;
+}
+
+.calendarToolbar {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.2rem;
+}
+
+.calendarToolbar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid #d7dbe4;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    color: #20242d;
+    box-shadow: none;
+    font-size: 1.25rem;
+    padding: 0;
+}
+
+.calendarToolbar strong {
+    color: #162234;
+    font-size: 1.1rem;
+    font-weight: 850;
+    text-align: center;
+}
+
+.calendarGrid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-top: 1rem;
+}
+
+.weekday {
+    color: #626977;
+    font-size: 0.78rem;
+    font-weight: 900;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.calendarDay {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    border: 1px solid #e2e6ee;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    color: #20242d;
+    font-weight: 800;
+}
+
+.currentMonthDay {
+    background: #ffffff;
+}
+
+.otherMonthDay {
+    background: #f6f7fb;
+    color: #9aa1ad;
+}
+
+.bookedDay {
+    border-color: #f59e0b;
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.calendarLegend {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1rem;
+}
+
+.calendarLegend span {
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid #f59e0b;
+    border-radius: 0.25rem;
+    background: #fef3c7;
+}
+
+.calendarLegend p {
+    margin: 0;
+    color: #626977;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .hostPanel {
+        grid-template-columns: 1fr;
+        padding: 1.5rem 1rem 4rem;
+    }
+
+    .sidebar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .sidebar h1 {
+        width: 100%;
+    }
+
+    .navItem,
+    .activeNavItem {
+        width: auto;
+        margin-top: 0;
+    }
+
+    .sectionHeader {
+        flex-direction: column;
+    }
+
+    .offersGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboardGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .reservationCard {
+        grid-template-columns: 1fr;
+    }
+
+    .reservationMeta {
+        justify-items: start;
+    }
+}
+
+@media (max-width: 420px) {
+    .offerDetailsBox,
+    .offerTitleRow,
+    .offerActions {
+        grid-template-columns: 1fr;
+    }
+
+    .offerTitleRow strong {
+        text-align: left;
+    }
+
+    .dashboardGrid {
+        grid-template-columns: 1fr;
+    }
+}

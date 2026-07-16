@@ -1,0 +1,331 @@
+.createPage {
+    flex: 1;
+    background: #f6f7fb;
+    padding: 2.5rem 4rem 5rem;
+}
+
+.formShell {
+    width: min(100%, 52rem);
+    margin-inline: auto;
+    border: 1px solid #d7dbe4;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    padding: 1.4rem;
+}
+
+.formShell h1 {
+    color: #162234;
+    font-size: 1.65rem;
+    font-weight: 850;
+}
+
+.formShell p {
+    margin-top: 0.35rem;
+    color: #626977;
+    font-weight: 650;
+}
+
+.form {
+    display: grid;
+    gap: 1.2rem;
+    margin-top: 1.4rem;
+}
+
+.fieldGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.field,
+.wideField {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.wideField {
+    grid-column: 1 / -1;
+}
+
+.field span,
+.wideField span {
+    color: #626977;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.field input,
+.field select,
+.wideField input,
+.wideField textarea {
+    box-shadow: none;
+}
+
+.field select {
+    width: 100%;
+    border: 1px solid transparent;
+    border-radius: 0.65rem;
+    background: #f5f7fb;
+    color: #111827;
+    font: inherit;
+    font-weight: 700;
+    padding: 0.8rem 1rem;
+}
+
+.field select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    outline: none;
+}
+
+.checkboxField {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 2.9rem;
+    color: #263449;
+    font-weight: 750;
+}
+
+.checkboxField input {
+    width: 1rem;
+    height: 1rem;
+}
+
+.wideField input[type='file'] {
+    border: 1px dashed #aeb8ca;
+    background: #f8faff;
+    cursor: pointer;
+    padding: 0.9rem;
+}
+
+.wideField textarea {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+.imageRows {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.fileHint {
+    margin-top: 0.35rem;
+    color: #626977;
+    font-size: 0.9rem;
+    font-weight: 750;
+}
+
+.imageRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.6rem;
+}
+
+.imageRow button,
+.addImageButton,
+.actions button,
+.actions a {
+    box-shadow: none;
+}
+
+.imageRow button {
+    border: 1px solid #f1b5b5;
+    background: #fff2f2;
+    color: #9f1d1d;
+}
+
+.addImageButton {
+    width: max-content;
+    border: 1px solid #cfd5e2;
+    background: #ffffff;
+    color: #263449;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.actions a {
+    border: 1px solid #cfd5e2;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #263449;
+    font-weight: 800;
+    padding: 0.75rem 1.1rem;
+}
+
+.submitButton {
+    background: #0966d8;
+    color: #ffffff;
+}
+
+.submitButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+    transform: none;
+}
+
+.errorMessage {
+    border: 1px solid #f1b5b5;
+    border-radius: 0.65rem;
+    background: #fff2f2;
+    color: #9f1d1d;
+    font-weight: 750;
+    padding: 0.95rem 1rem;
+}
+
+.dropzone {
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    background-color: #f8fafc;
+    color: #64748b;
+    font-size: 0.95rem;
+    transition: all 0.2s ease-in-out;
+    margin-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.dropzone:hover,
+.dropzoneActive {
+    border-color: #0966d8;
+    background-color: #fff5f7;
+    color: #0966d8;
+}
+
+.previewGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.previewItem {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    background-color: #f1f5f9;
+}
+
+.previewItem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.mainBadge {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    background-color: #0966d8;
+    color: white !important;
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.deleteButton {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background-color: rgba(239, 68, 68, 0.9);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.deleteButton:hover {
+    background-color: #dc2626;
+    transform: scale(1.1);
+}
+
+.deleteButton:active {
+    transform: scale(0.95);
+}
+
+.fileHint {
+    font-size: 0.85rem;
+    color: #10b981;
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+.setMainButton {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.setMainButton:hover {
+    background-color: #ffffff;
+    border-color: #10b981;
+    color: #10b981;
+    transform: scale(1.05);
+}
+
+@media (max-width: 720px) {
+    .createPage {
+        padding: 1.5rem 1rem 4rem;
+    }
+
+    .fieldGrid,
+    .imageRow {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        justify-content: stretch;
+    }
+
+    .actions a,
+    .actions button {
+        width: 100%;
+        text-align: center;
+    }
+}
