@@ -149,7 +149,7 @@ function DiscoverHome() {
                 }
             } catch {
                 if (isMounted) {
-                    setError('Nie udalo sie pobrac nieruchomosci. Sprobuj ponownie pozniej.');
+                    setError('Nie udało się pobrać ofert. Sprawdź połączenie z internetem i spróbuj ponownie.');
                     setProperties([]);
                     setTotalPages(0);
                 }
@@ -489,7 +489,7 @@ function DiscoverHome() {
             </div>
 
             {isLoading ? <p className={styles.statusMessage}>Ladowanie nieruchomosci...</p> : null}
-            {error ? <p className={styles.errorMessage}>{error}</p> : null}
+            {error ? <p className={styles.errorMessage} role="alert">{error}</p> : null}
             {!isLoading && !error && visibleProperties.length === 0 ? (
                 <p className={styles.statusMessage}>
                     {searchQuery ? `Brak nieruchomosci dla frazy "${searchQuery}".` : 'Brak nieruchomosci do wynajecia'}

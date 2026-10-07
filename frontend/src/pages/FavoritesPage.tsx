@@ -12,6 +12,7 @@ export default function FavoritesPage() {
     const location = useLocation();
     const [favorites, setFavorites] = useState<PropertyListing[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         if (!getJwtToken()) return;
@@ -24,7 +25,11 @@ export default function FavoritesPage() {
                     setFavorites(data);
                 }
             })
-            .catch((err) => console.error("Nie udało się pobrać ulubionych", err))
+            .catch(() => {
+                if (isMounted) {
+                    setError('Nie udało się pobrać zapisanych miejsc. Sprawdź połączenie i spróbuj ponownie.');
+                }
+            })
             .finally(() => {
                 if (isMounted) setIsLoading(false);
             });
@@ -53,7 +58,15 @@ export default function FavoritesPage() {
                 <h1 style={{ fontSize: '2rem', marginBottom: '2rem', fontWeight: 600 }}>Moje ulubione miejsca</h1>
 
                 {isLoading ? (
-                    <p>Ładowanie zapisanych miejsc...</p>
+                    <p role="status" aria-live="polite">Ładowanie zapisanych miejsc...</p>
+                ) : error ? (
+                    <div role="alert" style={{ padding: '1rem 1.25rem', border: '1px solid #f1b5b5', borderRadius: '0.75rem', background: '#fff2f2', color: '#9f1d1d' }}>
+                        <h2 style={{ margin: '0 0 0.35rem', fontSize: '1.1rem' }}>Nie udało się wczytać ulubionych</h2>
+                        <p style={{ margin: 0 }}>{error}</p>
+                        <button type="button" onClick={() => window.location.reload()} style={{ marginTop: '0.85rem' }}>
+                            Spróbuj ponownie
+                        </button>
+                    </div>
                 ) : favorites.length === 0 ? (
                     <div style={{ textAlign: 'center', padding: '4rem 0', color: '#666' }}>
                         <h2>Nie masz jeszcze ulubionych miejsc</h2>

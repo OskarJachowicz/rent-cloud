@@ -59,6 +59,7 @@ export default function ReservationsPage() {
     const [isLoading, setIsLoading] = useState(true);
     const [isSubmittingReview, setIsSubmittingReview] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [warning, setWarning] = useState<string | null>(null);
     const [reviewError, setReviewError] = useState<string | null>(null);
 
     useEffect(() => {
@@ -68,16 +69,30 @@ export default function ReservationsPage() {
             try {
                 setIsLoading(true);
                 setError(null);
-
-                setIsLoading(true);
-                setError(null);
+                setWarning(null);
 
                 // Pobieramy rezerwacje ORAZ opinie użytkownika
-                const [bookings, archivedBookings, myReviews] = await Promise.all([
-                    getMyBookings().catch(() => []),
-                    getMyArchivedBookings().catch(() => []),
-                    getMyReviews().catch(() => []),
+                const [bookingsResult, archivedBookingsResult, reviewsResult] = await Promise.allSettled([
+                    getMyBookings(),
+                    getMyArchivedBookings(),
+                    getMyReviews(),
                 ]);
+
+                if (bookingsResult.status === 'rejected' && archivedBookingsResult.status === 'rejected') {
+                    throw new Error('Nie udało się pobrać rezerwacji. Sprawdź połączenie i spróbuj ponownie.');
+                }
+
+                const bookings = bookingsResult.status === 'fulfilled' ? bookingsResult.value : [];
+                const archivedBookings = archivedBookingsResult.status === 'fulfilled' ? archivedBookingsResult.value : [];
+                const myReviews = reviewsResult.status === 'fulfilled' ? reviewsResult.value : [];
+
+                if (isMounted && (bookingsResult.status === 'rejected' || archivedBookingsResult.status === 'rejected')) {
+                    setWarning('Nie udało się pobrać wszystkich rezerwacji. Wyświetlam dostępne wyniki.');
+                }
+
+                if (isMounted && reviewsResult.status === 'rejected') {
+                    setWarning('Nie udało się sprawdzić, które pobyty zostały już ocenione. Przed dodaniem opinii odśwież stronę.');
+                }
 
                 // Tworzymy zestaw ID nieruchomości, które użytkownik już ocenił
                 const reviewedPropertyIds = new Set(myReviews.map(r => r.propertyId));
@@ -116,9 +131,11 @@ export default function ReservationsPage() {
                         reservationsWithProperties.sort((first, second) => second.startDate.localeCompare(first.startDate)),
                     );
                 }
-            } catch {
+            } catch (caughtError) {
                 if (isMounted) {
-                    setError('Nie udało się pobrać rezerwacji.');
+                    setError(caughtError instanceof Error
+                        ? caughtError.message
+                        : 'Nie udało się pobrać rezerwacji. Sprawdź połączenie i spróbuj ponownie.');
                 }
             } finally {
                 if (isMounted) {
@@ -205,6 +222,7 @@ export default function ReservationsPage() {
 
                 {isLoading ? <p className={styles.statusMessage}>Ładowanie rezerwacji...</p> : null}
                 {error ? <p className={styles.errorMessage}>{error}</p> : null}
+                {warning ? <p className={styles.errorMessage} role="alert">{warning}</p> : null}
                 {!isLoading && !error && reservations.length === 0 ? (
                     <p className={styles.statusMessage}>Nie masz jeszcze żadnych rezerwacji.</p>
                 ) : null}
