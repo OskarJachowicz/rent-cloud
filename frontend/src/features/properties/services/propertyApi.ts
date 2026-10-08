@@ -4,6 +4,8 @@ import type { PageResponse, PropertyDto, PropertyImageDto, PropertyListing } fro
 type SearchPropertiesParams = {
     page?: number;
     size?: number;
+    q?: string;
+    sortBy?: 'rating-asc' | 'rating-desc' | 'price-asc' | 'price-desc';
     city?: string;
     minGuests?: number;
     minPrice?: number;
@@ -55,6 +57,8 @@ export async function getProperties(params: SearchPropertiesParams = {}) {
         params: {
             page: params.page ?? 0,
             size: params.size ?? 9,
+            q: params.q?.trim() || undefined,
+            sortBy: params.sortBy || undefined,
             city: params.city || undefined,
             minGuests: params.minGuests || undefined,
             minPrice: params.minPrice ?? undefined,

@@ -42,12 +42,14 @@ public class PropertyController {
             @RequestParam(required = false) @PositiveOrZero(message = "Minimalna liczba sypialni nie może być ujemna") Integer minBedrooms,
             @RequestParam(required = false) @PositiveOrZero(message = "Minimalna liczba łóżek nie może być ujemna") Integer minBeds,
             @RequestParam(required = false) @PositiveOrZero(message = "Minimalna liczba łazienek nie może być ujemna") Integer minBaths,
+            @RequestParam(required = false) String q,
             @RequestParam(required = false) String city,
             @RequestParam(required = false) Boolean isAvailable,
             @RequestParam(required = false) @Min(value = 1) @Max(value = 5) Double minRating,
             @RequestParam(required = false) PropertyCategory category, // <--- DODANY PARAMETR
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,
+            @RequestParam(required = false) String sortBy,
             @ParameterObject @PageableDefault(size = 9) Pageable pageable) {
         Page<PropertyDto> properties = propertyService.getFilteredProperties(
                 minGuests,
@@ -56,12 +58,14 @@ public class PropertyController {
                 minBedrooms,
                 minBeds,
                 minBaths,
+                q,
                 city,
                 isAvailable,
                 minRating,
                 startDate,
                 endDate,
                 category,
+                sortBy,
                 pageable);
         return ResponseEntity.ok(properties);
     }

@@ -1,4 +1,4 @@
-import { type FormEvent, type MouseEvent, type RefObject, useEffect, useMemo, useRef, useState } from 'react';
+import { type FormEvent, type MouseEvent, type RefObject, useEffect, useRef, useState } from 'react';
 import { FiChevronDown, FiHeart, FiSearch, FiSliders, FiStar, FiX } from 'react-icons/fi';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
@@ -74,24 +74,8 @@ function DiscoverHome() {
     });
     const searchQuery = searchParams.get('q')?.trim() ?? '';
 
-    const visibleProperties = useMemo(() => {
-        const normalizedQuery = normalizeSearchValue(searchQuery);
-
-        let filtered = properties.filter((property) => {
-            const title = normalizeSearchValue(property.title);
-            const city = normalizeSearchValue(property.city);
-
-            return !normalizedQuery || title.includes(normalizedQuery) || city.includes(normalizedQuery);
-        });
-
-        if (selectedSort) {
-            filtered = sortProperties(filtered, selectedSort);
-        } else if (selectedCategory === 'TOP_RATED') {
-            filtered = filtered.sort((a, b) => b.rating - a.rating);
-        }
-
-        return filtered;
-    }, [properties, searchQuery, selectedCategory, selectedSort]);
+    const visibleProperties = properties;
+    const sortBy = selectedSort ?? (selectedCategory === 'TOP_RATED' ? 'rating-desc' : undefined);
 
     useEffect(() => {
         if (!getJwtToken()) {
@@ -130,6 +114,8 @@ function DiscoverHome() {
                 const response = await getProperties({
                     page: currentPage,
                     size: PAGE_SIZE,
+                    q: searchQuery,
+                    sortBy,
                     city: appliedFilters.city.trim(),
                     minGuests: Number.isFinite(guestCount) && guestCount > 0 ? guestCount : undefined,
                     minPrice,
@@ -165,7 +151,7 @@ function DiscoverHome() {
         return () => {
             isMounted = false;
         };
-    }, [appliedFilters, currentPage]);
+    }, [appliedFilters, currentPage, searchQuery, sortBy]);
 
     useEffect(() => {
         setCurrentPage(0);
@@ -227,6 +213,9 @@ function DiscoverHome() {
 
     function handleCategoryClick(categoryId: string) {
         setSelectedCategory(categoryId);
+        if (categoryId === 'TOP_RATED') {
+            setSelectedSort(null);
+        }
         setAppliedFilters((current) => ({
             ...current,
             category: (categoryId === 'all' || categoryId === 'TOP_RATED') ? undefined : categoryId,
@@ -236,12 +225,14 @@ function DiscoverHome() {
 
     function handleSortSelect(sortOption: SortOption) {
         setSelectedSort(sortOption);
+        setCurrentPage(0);
         setIsSortMenuOpen(false);
     }
 
     function clearSort(event: MouseEvent<HTMLButtonElement>) {
         event.stopPropagation();
         setSelectedSort(null);
+        setCurrentPage(0);
         setIsSortMenuOpen(false);
     }
 
@@ -671,12 +662,6 @@ export function PropertyCard({ property, isFavoriteInitial = false, onFavoriteTo
     );
 }
 
-function normalizeSearchValue(value: string) {
-    return value
-        .toLocaleLowerCase('pl-PL')
-        .normalize('NFD')
-        .replace(/\p{Diacritic}/gu, '');
-}
 
 function formatDateFieldValue(value: string) {
     if (!value) {
@@ -750,23 +735,6 @@ function parseOptionalInteger(value: string) {
 
 function getSortLabel(sortOption: SortOption) {
     return sortOptions.find((option) => option.value === sortOption)?.label ?? 'Sortuj';
-}
-
-function sortProperties(properties: PropertyListing[], sortOption: SortOption) {
-    return [...properties].sort((firstProperty, secondProperty) => {
-        switch (sortOption) {
-            case 'rating-desc':
-                return secondProperty.rating - firstProperty.rating;
-            case 'rating-asc':
-                return firstProperty.rating - secondProperty.rating;
-            case 'price-desc':
-                return secondProperty.pricePerNight - firstProperty.pricePerNight;
-            case 'price-asc':
-                return firstProperty.pricePerNight - secondProperty.pricePerNight;
-            default:
-                return 0;
-        }
-    });
 }
 
 export default DiscoverHome;

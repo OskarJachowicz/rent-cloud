@@ -222,26 +222,42 @@ public class PropertyService {
             Integer minBedrooms,
             Integer minBeds,
             Integer minBaths,
+            String query,
             String city,
             Boolean isAvailable,
             Double minRating,
             LocalDate startDate,
             LocalDate endDate,
             PropertyCategory category,
+            String sortBy,
             Pageable pageable) {
 
         validateAvailabilityDates(startDate, endDate);
         validatePriceRange(minPrice, maxPrice);
+        String normalizedQuery = query == null || query.isBlank() ? null : query.trim();
+        String normalizedSortBy = normalizeSortBy(sortBy);
+        Pageable unsortedPageable = org.springframework.data.domain.PageRequest.of(pageable.getPageNumber(), pageable.getPageSize());
 
         if (startDate != null) {
             return propertyRepository.findByFiltersAndAvailableDateRange(
-                    minGuests, minPrice, maxPrice, minBedrooms, minBeds, minBaths, city, isAvailable, minRating, category, startDate, endDate, pageable
+                    minGuests, minPrice, maxPrice, minBedrooms, minBeds, minBaths, normalizedQuery, city, isAvailable, minRating, category, startDate, endDate, normalizedSortBy, unsortedPageable
             ).map(this::mapToDto);
         }
 
         return propertyRepository.findByFilters(
-                minGuests, minPrice, maxPrice, minBedrooms, minBeds, minBaths, city, isAvailable, minRating, category, pageable
+                minGuests, minPrice, maxPrice, minBedrooms, minBeds, minBaths, normalizedQuery, city, isAvailable, minRating, category, normalizedSortBy, unsortedPageable
         ).map(this::mapToDto);
+    }
+
+    private String normalizeSortBy(String sortBy) {
+        if (sortBy == null || sortBy.isBlank()) {
+            return null;
+        }
+
+        return switch (sortBy) {
+            case "rating-asc", "rating-desc", "price-asc", "price-desc" -> sortBy;
+            default -> throw new IllegalArgumentException("Nieobsługiwany sposób sortowania.");
+        };
     }
 
     private void validatePriceRange(BigDecimal minPrice, BigDecimal maxPrice) {

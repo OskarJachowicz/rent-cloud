@@ -25,10 +25,18 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             "(:minBedrooms IS NULL OR p.numOfBedrooms >= :minBedrooms) AND " +
             "(:minBeds IS NULL OR p.numOfBeds >= :minBeds) AND " +
             "(:minBaths IS NULL OR p.numOfBaths >= :minBaths) AND " +
+            "(:query IS NULL OR LOWER(p.title) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%')) " +
+            "OR LOWER(p.city) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%'))) AND " +
             "(:city IS NULL OR LOWER(p.city) = LOWER(CAST(:city AS string))) AND " +
             "(:isAvailable IS NULL OR p.isAvailable = :isAvailable) AND " +
             "(:minRating IS NULL OR (SELECT COALESCE(AVG(r.overallRating), 0.0) FROM Review r WHERE r.property.id = p.id) >= :minRating) AND " +
-            "(:category IS NULL OR p.category = :category)")
+            "(:category IS NULL OR p.category = :category) " +
+            "ORDER BY " +
+            "CASE WHEN :sortBy = 'price-asc' THEN p.pricePerNight END ASC, " +
+            "CASE WHEN :sortBy = 'price-desc' THEN p.pricePerNight END DESC, " +
+            "CASE WHEN :sortBy = 'rating-asc' THEN (SELECT COALESCE(AVG(r.overallRating), 0.0) FROM Review r WHERE r.property.id = p.id) END ASC, " +
+            "CASE WHEN :sortBy = 'rating-desc' THEN (SELECT COALESCE(AVG(r.overallRating), 0.0) FROM Review r WHERE r.property.id = p.id) END DESC, " +
+            "p.id ASC")
     Page<Property> findByFilters(
             @Param("minGuests") Integer minGuests,
             @Param("minPrice") BigDecimal minPrice,
@@ -36,10 +44,12 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             @Param("minBedrooms") Integer minBedrooms,
             @Param("minBeds") Integer minBeds,
             @Param("minBaths") Integer minBaths,
+            @Param("query") String query,
             @Param("city") String city,
             @Param("isAvailable") Boolean isAvailable,
             @Param("minRating") Double minRating,
             @Param("category") PropertyCategory category,
+            @Param("sortBy") String sortBy,
             Pageable pageable
     );
 
@@ -50,6 +60,8 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             "(:minBedrooms IS NULL OR p.numOfBedrooms >= :minBedrooms) AND " +
             "(:minBeds IS NULL OR p.numOfBeds >= :minBeds) AND " +
             "(:minBaths IS NULL OR p.numOfBaths >= :minBaths) AND " +
+            "(:query IS NULL OR LOWER(p.title) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%')) " +
+            "OR LOWER(p.city) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%'))) AND " +
             "(:city IS NULL OR LOWER(p.city) = LOWER(CAST(:city AS string))) AND " +
             "(:isAvailable IS NULL OR p.isAvailable = :isAvailable) AND " +
             "(:minRating IS NULL OR (SELECT COALESCE(AVG(r.overallRating), 0.0) FROM Review r WHERE r.property.id = p.id) >= :minRating) AND " +
@@ -58,7 +70,13 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             "   SELECT b FROM Booking b WHERE b.property.id = p.id " +
             "   AND b.status != 'CANCELLED' " +
             "   AND b.startDate < :endDate AND b.endDate > :startDate" +
-            ")")
+            ") " +
+            "ORDER BY " +
+            "CASE WHEN :sortBy = 'price-asc' THEN p.pricePerNight END ASC, " +
+            "CASE WHEN :sortBy = 'price-desc' THEN p.pricePerNight END DESC, " +
+            "CASE WHEN :sortBy = 'rating-asc' THEN (SELECT COALESCE(AVG(r.overallRating), 0.0) FROM Review r WHERE r.property.id = p.id) END ASC, " +
+            "CASE WHEN :sortBy = 'rating-desc' THEN (SELECT COALESCE(AVG(r.overallRating), 0.0) FROM Review r WHERE r.property.id = p.id) END DESC, " +
+            "p.id ASC")
     Page<Property> findByFiltersAndAvailableDateRange(
             @Param("minGuests") Integer minGuests,
             @Param("minPrice") BigDecimal minPrice,
@@ -66,12 +84,14 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             @Param("minBedrooms") Integer minBedrooms,
             @Param("minBeds") Integer minBeds,
             @Param("minBaths") Integer minBaths,
+            @Param("query") String query,
             @Param("city") String city,
             @Param("isAvailable") Boolean isAvailable,
             @Param("minRating") Double minRating,
             @Param("category") PropertyCategory category,
             @Param("startDate") LocalDate startDate,
             @Param("endDate") LocalDate endDate,
+            @Param("sortBy") String sortBy,
             Pageable pageable
     );
 }
