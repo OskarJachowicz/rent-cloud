@@ -30,6 +30,9 @@ public class ArchivedBooking {
     @Column(name = "end_date", nullable = false)
     private LocalDate endDate;
 
+    @Column(name = "guest_count", nullable = false, columnDefinition = "integer default 1")
+    private Integer guestCount;
+
     @Column(name = "total_price", precision = 10, scale = 2)
     private BigDecimal totalPrice;
 

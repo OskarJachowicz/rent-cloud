@@ -66,6 +66,7 @@ CREATE TABLE bookings (
     client_id INT NOT NULL,
     start_date DATE NOT NULL,
     end_date DATE NOT NULL,
+    guest_count INT NOT NULL DEFAULT 1 CHECK (guest_count >= 1),
     total_price NUMERIC(10, 2) NOT NULL CHECK (total_price >= 0),
     status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -86,6 +87,7 @@ CREATE TABLE archived_bookings (
    user_id INTEGER NOT NULL,
    start_date DATE NOT NULL,
    end_date DATE NOT NULL,
+   guest_count INTEGER NOT NULL DEFAULT 1 CHECK (guest_count >= 1),
    total_price DECIMAL(10, 2),
    status VARCHAR(50),
    archived_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP

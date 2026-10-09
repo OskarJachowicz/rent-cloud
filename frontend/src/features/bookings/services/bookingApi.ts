@@ -4,6 +4,7 @@ export type CreateBookingRequest = {
     propertyId: number;
     startDate: string;
     endDate: string;
+    guestCount: number;
 };
 
 export type BookingDto = {
@@ -12,6 +13,7 @@ export type BookingDto = {
     clientId: number;
     startDate: string;
     endDate: string;
+    guestCount: number;
     totalPrice: number | string;
     status: string;
 };
@@ -23,6 +25,7 @@ export async function createBooking(data: CreateBookingRequest) {
         clientId: null,
         startDate: data.startDate,
         endDate: data.endDate,
+        guestCount: data.guestCount,
         totalPrice: null,
         status: null,
     });
@@ -60,6 +63,7 @@ export type ArchivedBookingDto = {
     propertyTitle: string;
     startDate: string;
     endDate: string;
+    guestCount: number;
     totalPrice: number;
     status: string;
 };

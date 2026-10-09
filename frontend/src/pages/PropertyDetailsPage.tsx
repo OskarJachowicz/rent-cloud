@@ -175,6 +175,7 @@ function PropertyDetailsPage() {
                 propertyId: loadedProperty.id,
                 startDate: bookingForm.startDate,
                 endDate: bookingForm.endDate,
+                guestCount: Number(bookingForm.guests),
             });
 
             setBookingSuccess('Rezerwacja zostala utworzona.');
@@ -605,7 +606,7 @@ type BookingForm = {
 
 function validateBookingForm(form: BookingForm, maxGuests: number) {
     const today = getTodayDate();
-    const guestCount = Number.parseInt(form.guests, 10);
+    const guestCount = Number(form.guests);
 
     if (!form.startDate || !form.endDate) {
         return 'Wybierz date przyjazdu i wyjazdu.';
@@ -619,7 +620,7 @@ function validateBookingForm(form: BookingForm, maxGuests: number) {
         return 'Data wyjazdu musi byc pozniejsza niz data przyjazdu.';
     }
 
-    if (!Number.isFinite(guestCount) || guestCount < 1) {
+    if (!Number.isInteger(guestCount) || guestCount < 1) {
         return 'Podaj liczbe gosci wieksza od zera.';
     }
 

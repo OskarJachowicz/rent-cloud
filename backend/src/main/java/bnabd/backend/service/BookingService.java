@@ -41,6 +41,13 @@ public class BookingService {
         Property property = propertyRepository.findById(dto.propertyId())
                 .orElseThrow(() -> new RuntimeException("Nie znaleziono nieruchomości"));
 
+        if (dto.guestCount() == null || dto.guestCount() < 1) {
+            throw new IllegalArgumentException("Rezerwacja musi obejmować co najmniej jednego gościa.");
+        }
+        if (dto.guestCount() > property.getMaxGuests()) {
+            throw new IllegalArgumentException("Liczba gości przekracza limit tej nieruchomości.");
+        }
+
         // Walidacja poprawności dat
         if (dto.startDate().isAfter(dto.endDate()) || dto.startDate().isEqual(dto.endDate())) {
             throw new IllegalArgumentException("Data zakończenia musi być po dacie rozpoczęcia");
@@ -67,6 +74,7 @@ public class BookingService {
         booking.setClient(client);
         booking.setStartDate(dto.startDate());
         booking.setEndDate(dto.endDate());
+        booking.setGuestCount(dto.guestCount());
         booking.setTotalPrice(totalPrice);
         booking.setStatus(BookingStatus.PENDING); // Domyślny status po utworzeniu rezerwacji
 
@@ -185,6 +193,7 @@ public class BookingService {
             archive.setPropertyTitle(booking.getProperty().getTitle()); // Nazwa gdyby uległa zmianie
             archive.setStartDate(booking.getStartDate());
             archive.setEndDate(booking.getEndDate());
+            archive.setGuestCount(booking.getGuestCount());
             archive.setTotalPrice(booking.getTotalPrice());
             archive.setStatus("COMPLETED"); // Pobyt statusem COMPLETED
             archive.setArchivedAt(LocalDateTime.now());
@@ -202,6 +211,7 @@ public class BookingService {
                 booking.getClient().getId(),
                 booking.getStartDate(),
                 booking.getEndDate(),
+                booking.getGuestCount(),
                 booking.getTotalPrice(),
                 booking.getStatus().name()
         );
@@ -223,6 +233,7 @@ public class BookingService {
                         booking.getPropertyTitle(),
                         booking.getStartDate(),
                         booking.getEndDate(),
+                        booking.getGuestCount(),
                         booking.getTotalPrice(),
                         booking.getStatus(),
                         booking.getArchivedAt()

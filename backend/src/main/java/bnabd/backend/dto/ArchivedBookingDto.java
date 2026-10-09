@@ -11,6 +11,7 @@ public record ArchivedBookingDto(
         String propertyTitle,
         LocalDate startDate,
         LocalDate endDate,
+        Integer guestCount,
         BigDecimal totalPrice,
         String status,
         LocalDateTime archivedAt
