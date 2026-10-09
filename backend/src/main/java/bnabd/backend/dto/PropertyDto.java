@@ -37,5 +37,6 @@ public record PropertyDto(
         String city,
 
         Double averageRating,
+        String mainImageUrl,
         PropertyCategory category
 ) {}

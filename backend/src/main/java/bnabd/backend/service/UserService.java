@@ -15,7 +15,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -97,9 +96,7 @@ public class UserService {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("Nie znaleziono użytkownika"));
 
-        return user.getFavoriteProperties().stream()
-                .map(property -> propertyService.getPropertyById(property.getId()))
-                .collect(Collectors.toList());
+        return propertyService.mapToDtos(List.copyOf(user.getFavoriteProperties()));
     }
 
     // Dodawanie do ulubionych
@@ -127,9 +124,7 @@ public class UserService {
     }
 
     private UserDto mapToDto(User user) {
-        List<PropertyDto> favorites = user.getFavoriteProperties().stream()
-                .map(propertyService::mapToDto)
-                .collect(Collectors.toList());
+        List<PropertyDto> favorites = propertyService.mapToDtos(List.copyOf(user.getFavoriteProperties()));
 
         return new UserDto(
                 user.getId(),

@@ -24,7 +24,9 @@ import bnabd.backend.entity.PropertyCategory;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -52,9 +54,7 @@ public class PropertyService {
             throw new IllegalArgumentException("Tylko gospodarz moze pobrac swoje oferty.");
         }
 
-        return propertyRepository.findAllByHostId(host.getId()).stream()
-                .map(this::mapToDto)
-                .collect(Collectors.toList());
+        return mapToDtos(propertyRepository.findAllByHostId(host.getId()));
     }
 
     public PropertyDto createProperty(PropertyDto propertyDto, String email) {
@@ -179,6 +179,29 @@ public class PropertyService {
 
     // Mapowanie encji na DTO
     public PropertyDto mapToDto(Property property) {
+        return mapToDto(property, getMainImageUrls(List.of(property.getId())).get(property.getId()));
+    }
+
+    public List<PropertyDto> mapToDtos(List<Property> properties) {
+        Map<Long, String> mainImageUrls = getMainImageUrls(properties.stream().map(Property::getId).toList());
+
+        return properties.stream()
+                .map(property -> mapToDto(property, mainImageUrls.get(property.getId())))
+                .collect(Collectors.toList());
+    }
+
+    private Map<Long, String> getMainImageUrls(List<Long> propertyIds) {
+        if (propertyIds.isEmpty()) {
+            return Map.of();
+        }
+
+        Map<Long, String> mainImageUrls = new HashMap<>();
+        propertyImageRepository.findImageSummariesByPropertyIds(propertyIds).forEach(image ->
+                mainImageUrls.putIfAbsent(image.getPropertyId(), image.getImageUrl()));
+        return mainImageUrls;
+    }
+
+    private PropertyDto mapToDto(Property property, String mainImageUrl) {
         // Wszystkie opinie dla tego mieszkania
         List<Review> reviews = reviewRepository.findAllByPropertyId(property.getId());
 
@@ -203,15 +226,14 @@ public class PropertyService {
                 property.getNumOfBaths(),
                 property.getCity(),
                 avgRating,
+                mainImageUrl,
                 property.getCategory()
         );
     }
 
     // Pobieranie wszystkich mieszkań
     public List<PropertyDto> getAllProperties() {
-        return propertyRepository.findAll().stream()
-                .map(this::mapToDto)
-                .collect(Collectors.toList());
+        return mapToDtos(propertyRepository.findAll());
     }
 
     // Filtrowanie z paginacją (zwraca Page)
@@ -239,14 +261,18 @@ public class PropertyService {
         Pageable unsortedPageable = org.springframework.data.domain.PageRequest.of(pageable.getPageNumber(), pageable.getPageSize());
 
         if (startDate != null) {
-            return propertyRepository.findByFiltersAndAvailableDateRange(
+            Page<Property> properties = propertyRepository.findByFiltersAndAvailableDateRange(
                     minGuests, minPrice, maxPrice, minBedrooms, minBeds, minBaths, normalizedQuery, city, isAvailable, minRating, category, startDate, endDate, normalizedSortBy, unsortedPageable
-            ).map(this::mapToDto);
+            );
+            Map<Long, String> mainImageUrls = getMainImageUrls(properties.getContent().stream().map(Property::getId).toList());
+            return properties.map(property -> mapToDto(property, mainImageUrls.get(property.getId())));
         }
 
-        return propertyRepository.findByFilters(
+        Page<Property> properties = propertyRepository.findByFilters(
                 minGuests, minPrice, maxPrice, minBedrooms, minBeds, minBaths, normalizedQuery, city, isAvailable, minRating, category, normalizedSortBy, unsortedPageable
-        ).map(this::mapToDto);
+        );
+        Map<Long, String> mainImageUrls = getMainImageUrls(properties.getContent().stream().map(Property::getId).toList());
+        return properties.map(property -> mapToDto(property, mainImageUrls.get(property.getId())));
     }
 
     private String normalizeSortBy(String sortBy) {

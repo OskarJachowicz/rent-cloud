@@ -6,7 +6,8 @@ import type {
     UpdateProfileRequest,
     UserProfile,
 } from '../types';
-import type { PropertyListing } from '../../properties/types';
+import type { PropertyDto } from '../../properties/types';
+import { mapPropertyDtoToListing } from '../../properties/services/propertyApi';
 
 export const userApi = {
     async getCurrentUser() {
@@ -40,8 +41,8 @@ export const userApi = {
 
     // API ulubionych
     async getFavorites() {
-        const response = await api.get<PropertyListing[]>('/users/me/favorites');
-        return response.data;
+        const response = await api.get<PropertyDto[]>('/users/me/favorites');
+        return response.data.map(mapPropertyDtoToListing);
     },
 
     async addFavorite(propertyId: number) {

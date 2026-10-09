@@ -35,6 +35,7 @@ export type PropertyDto = {
     numOfBaths: number;
     city: string;
     averageRating: number | null;
+    mainImageUrl: string | null;
     category?: string;
     hostName: string | null;
 };

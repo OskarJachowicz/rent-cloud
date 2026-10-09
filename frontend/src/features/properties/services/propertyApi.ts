@@ -137,7 +137,7 @@ export async function uploadPropertyImage(propertyId: number, file: File, isMain
     return response.data;
 }
 
-function mapPropertyDtoToListing(property: PropertyDto): PropertyListing {
+export function mapPropertyDtoToListing(property: PropertyDto): PropertyListing {
     const price =
         typeof property.pricePerNight === 'number'
             ? property.pricePerNight
@@ -155,6 +155,7 @@ function mapPropertyDtoToListing(property: PropertyDto): PropertyListing {
         numOfBeds: property.numOfBeds,
         numOfBaths: property.numOfBaths,
         isAvailable: property.isAvailable,
+        imageUrl: property.mainImageUrl ?? undefined,
         category: property.category
     };
 }

@@ -5,7 +5,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { getJwtToken } from '../../../lib/authToken';
 import { userApi } from '../../user/services/userApi';
 import { propertyCategories } from '../data/properties';
-import { getProperties, getPropertyImages } from '../services/propertyApi';
+import { getProperties } from '../services/propertyApi';
 import type { PropertyListing } from '../types';
 import styles from './DiscoverHome.module.css';
 
@@ -546,31 +546,10 @@ export function PropertyCard({ property, isFavoriteInitial = false, onFavoriteTo
     const price = new Intl.NumberFormat('pl-PL').format(property.pricePerNight);
     const rating = property.rating > 0 ? property.rating.toFixed(property.rating % 1 === 0 ? 1 : 2) : 'Nowe';
     const detailsPath = `/properties/${property.id}`;
-    const [mainImage, setMainImage] = useState<string | null>(property.imageUrl || null);
+    const mainImage = property.imageUrl ?? null;
     const [localFavorite, setLocalFavorite] = useState<boolean | null>(null);
     const [isFavLoading, setIsFavLoading] = useState(false);
     const isFavorite = localFavorite ?? isFavoriteInitial;
-
-    useEffect(() => {
-        if (property.imageUrl) {
-            return;
-        }
-
-        let isMounted = true;
-
-        getPropertyImages(property.id)
-            .then((images) => {
-                if (isMounted && images.length > 0) {
-                    const coverImage = images.find((image) => image.isMain) || images[0];
-                    setMainImage(coverImage.imageUrl);
-                }
-            })
-            .catch(() => {});
-
-        return () => {
-            isMounted = false;
-        };
-    }, [property.id, property.imageUrl]);
 
     async function handleFavoriteClick(event: MouseEvent) {
         event.stopPropagation();
