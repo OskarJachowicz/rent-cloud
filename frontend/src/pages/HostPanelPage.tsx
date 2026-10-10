@@ -7,7 +7,9 @@ import Header from '../components/Header';
 import {
     confirmBooking,
     getPropertyBookings,
+    getPropertyReservations,
     rejectBooking,
+    type BookingCalendarDto,
     type BookingDto,
 } from '../features/bookings/services/bookingApi';
 import { deleteProperty, getHostProperties, getPropertyImages } from '../features/properties/services/propertyApi';
@@ -87,7 +89,7 @@ export default function HostPanelPage() {
                     Promise.all(
                         hostProperties.map(async (property) => {
                             try {
-                                return [property.id, await getPropertyBookings(property.id)] as const;
+                                return [property.id, await getPropertyReservations(property.id)] as const;
                             } catch {
                                 return [property.id, []] as const;
                             }
@@ -373,7 +375,7 @@ type HostOffersSectionProps = {
 
 function HostOffersSection({ properties, imagesByPropertyId, isLoading, error, onDeleteProperty }: HostOffersSectionProps) {
     const [calendarProperty, setCalendarProperty] = useState<PropertyDto | null>(null);
-    const [calendarBookings, setCalendarBookings] = useState<BookingDto[]>([]);
+    const [calendarBookings, setCalendarBookings] = useState<BookingCalendarDto[]>([]);
     const [isCalendarLoading, setIsCalendarLoading] = useState(false);
     const [calendarError, setCalendarError] = useState<string | null>(null);
     const [deletingPropertyId, setDeletingPropertyId] = useState<number | null>(null);
@@ -543,7 +545,7 @@ function OfferCard({ property, images, onOpenCalendar, onDelete, isDeleting }: O
 
 type BookingsCalendarModalProps = {
     property: PropertyDto;
-    bookings: BookingDto[];
+    bookings: BookingCalendarDto[];
     isLoading: boolean;
     error: string | null;
     onClose: () => void;
@@ -718,7 +720,7 @@ function getBookingStatusMeta(status: string) {
     }
 }
 
-function getInitialCalendarMonth(bookings: BookingDto[]) {
+function getInitialCalendarMonth(bookings: BookingCalendarDto[]) {
     const firstActiveBooking = bookings
         .filter(isActiveOrPlannedBooking)
         .sort((first, second) => first.startDate.localeCompare(second.startDate))[0];
@@ -732,7 +734,7 @@ function getInitialCalendarMonth(bookings: BookingDto[]) {
     return new Date(today.getFullYear(), today.getMonth(), 1);
 }
 
-function getBookedDateSet(bookings: BookingDto[]) {
+function getBookedDateSet(bookings: BookingCalendarDto[]) {
     const bookedDates = new Set<string>();
 
     bookings.filter(isActiveOrPlannedBooking).forEach((booking) => {

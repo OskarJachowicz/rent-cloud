@@ -18,6 +18,12 @@ export type BookingDto = {
     status: string;
 };
 
+export type BookingCalendarDto = {
+    startDate: string;
+    endDate: string;
+    status: string;
+};
+
 export async function createBooking(data: CreateBookingRequest) {
     const response = await api.post<BookingDto>('/bookings', {
         id: null,
@@ -40,7 +46,13 @@ export async function getMyBookings() {
 }
 
 export async function getPropertyBookings(propertyId: number) {
-    const response = await api.get<BookingDto[]>(`/bookings/property/${propertyId}`);
+    const response = await api.get<BookingCalendarDto[]>(`/bookings/property/${propertyId}`);
+
+    return response.data;
+}
+
+export async function getPropertyReservations(propertyId: number) {
+    const response = await api.get<BookingDto[]>(`/bookings/property/${propertyId}/reservations`);
 
     return response.data;
 }

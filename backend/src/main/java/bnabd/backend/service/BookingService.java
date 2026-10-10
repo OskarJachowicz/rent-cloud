@@ -1,6 +1,7 @@
 package bnabd.backend.service;
 
 import bnabd.backend.dto.BookingDto;
+import bnabd.backend.dto.BookingCalendarDto;
 import bnabd.backend.entity.Booking;
 import bnabd.backend.entity.BookingStatus;
 import bnabd.backend.entity.ArchivedBooking;
@@ -14,6 +15,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import bnabd.backend.dto.ArchivedBookingDto;
 
 import java.math.BigDecimal;
@@ -161,12 +164,36 @@ public class BookingService {
         return mapToDto(bookingRepository.save(booking));
     }
 
-    // Lista rezerwacji dla danej nieruchomości
-    public List<BookingDto> getPropertyBookings(Long propertyId) {
-        return bookingRepository.findAllByPropertyId(propertyId)
+    // Kalendarz ujawnia tylko dane potrzebne do wyświetlenia zajętych terminów.
+    @Transactional(readOnly = true)
+    public List<BookingCalendarDto> getPropertyBookingCalendar(Long propertyId, String userEmail) {
+        return findBookingsForHost(propertyId, userEmail).stream()
+                .map(booking -> new BookingCalendarDto(
+                        booking.getStartDate(),
+                        booking.getEndDate(),
+                        booking.getStatus().name()
+                ))
+                .toList();
+    }
+
+    // Szczegóły rezerwacji są dostępne tylko gospodarzowi danej oferty.
+    @Transactional(readOnly = true)
+    public List<BookingDto> getPropertyBookings(Long propertyId, String userEmail) {
+        return findBookingsForHost(propertyId, userEmail)
                 .stream()
                 .map(this::mapToDto)
                 .toList();
+    }
+
+    private List<Booking> findBookingsForHost(Long propertyId, String userEmail) {
+        Property property = propertyRepository.findById(propertyId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie znaleziono nieruchomości"));
+
+        if (!property.getHost().getEmail().equals(userEmail)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Brak uprawnień do rezerwacji tej oferty");
+        }
+
+        return bookingRepository.findAllByPropertyId(propertyId);
     }
 
     private void checkHostPermission(Booking booking, String userEmail) {

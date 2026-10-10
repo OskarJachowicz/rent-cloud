@@ -2,6 +2,7 @@ package bnabd.backend.controller;
 
 import bnabd.backend.dto.BookingDto;
 import bnabd.backend.dto.ArchivedBookingDto;
+import bnabd.backend.dto.BookingCalendarDto;
 import bnabd.backend.service.BookingService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -52,11 +53,20 @@ public class BookingController {
         return ResponseEntity.ok(rejectedBooking);
     }
 
-    // Lista rezerwacji dla konkretnej nieruchomości
+    // Kalendarz zajętości oferty zawiera wyłącznie zakresy dat i status.
     @GetMapping("/property/{propertyId}")
-    public ResponseEntity<List<BookingDto>> getPropertyBookings(@PathVariable Long propertyId) {
-        List<BookingDto> propertyBookings = bookingService.getPropertyBookings(propertyId);
-        return ResponseEntity.ok(propertyBookings);
+    public ResponseEntity<List<BookingCalendarDto>> getPropertyBookingCalendar(
+            @PathVariable Long propertyId,
+            Principal principal) {
+        return ResponseEntity.ok(bookingService.getPropertyBookingCalendar(propertyId, principal.getName()));
+    }
+
+    // Szczegóły rezerwacji w panelu gospodarza; dostępne wyłącznie dla właściciela oferty.
+    @GetMapping("/property/{propertyId}/reservations")
+    public ResponseEntity<List<BookingDto>> getPropertyBookings(
+            @PathVariable Long propertyId,
+            Principal principal) {
+        return ResponseEntity.ok(bookingService.getPropertyBookings(propertyId, principal.getName()));
     }
 
     // Szczegóły pojedynczej rezerwacji
