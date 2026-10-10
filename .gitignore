@@ -5,6 +5,7 @@
 *.local
 
 .env
+AGENTS.md
 
 # Frontend (Node + TypeScript)
 frontend/node_modules/
