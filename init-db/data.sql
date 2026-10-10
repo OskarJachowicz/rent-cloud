@@ -1,17 +1,18 @@
 -- ==========================================
 -- 1. TABELA: users (Wszyscy użytkownicy)
 -- ==========================================
+-- Hasło dla wszystkich kont demonstracyjnych: password
 INSERT INTO users (name, email, password_hash, role, is_active, created_at) VALUES
-('Jan Kowalski', 'jan.kowalski@example.com', '$2a$10$NxXzW...', 'HOST', true, '2026-01-10 12:00:00'),
-('Anna Nowak', 'anna.nowak@example.com', '$2a$10$NxXzW...', 'HOST', true, '2026-01-15 14:30:00'),
-('Mariusz Wolny', 'mariusz.wolny@example.com', '$2a$10$NxXzW...', 'HOST', true, '2026-02-01 09:15:00'),
-('Katarzyna Mądra', 'katarzyna.m@example.com', '$2a$10$NxXzW...', 'HOST', true, '2026-02-10 18:20:00'),
-('Kamil Rezerwator', 'kamil666bat@gmail.com', '$2a$10$NxXzW...', 'CLIENT', true, '2026-03-01 11:00:00'),
-('Piotr Gość', 'piotr.gosc@example.com', '$2a$10$NxXzW...', 'CLIENT', true, '2026-03-05 15:45:00'),
-('Ola Klient', 'ola.klient@example.com', '$2a$10$NxXzW...', 'CLIENT', true, '2026-03-12 22:10:00'),
-('Tomek Testowy', 'tomek.test@example.com', '$2a$10$NxXzW...', 'CLIENT', true, '2026-04-01 13:00:00'),
-('Alicja Szef', 'alicja.admin@example.com', '$2a$10$NxXzW...', 'ADMIN', true, '2026-01-01 08:00:00'),
-('Marcin Mod', 'marcin.mod@example.com', '$2a$10$NxXzW...', 'ADMIN', true, '2026-01-05 09:00:00');
+('Jan Kowalski', 'jan.kowalski@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'HOST', true, '2026-01-10 12:00:00'),
+('Anna Nowak', 'anna.nowak@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'HOST', true, '2026-01-15 14:30:00'),
+('Mariusz Wolny', 'mariusz.wolny@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'HOST', true, '2026-02-01 09:15:00'),
+('Katarzyna Mądra', 'katarzyna.m@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'HOST', true, '2026-02-10 18:20:00'),
+('Kamil Rezerwator', 'kamil666bat@gmail.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'CLIENT', true, '2026-03-01 11:00:00'),
+('Piotr Gość', 'piotr.gosc@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'CLIENT', true, '2026-03-05 15:45:00'),
+('Ola Klient', 'ola.klient@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'CLIENT', true, '2026-03-12 22:10:00'),
+('Tomek Testowy', 'tomek.test@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'CLIENT', true, '2026-04-01 13:00:00'),
+('Alicja Szef', 'alicja.admin@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'ADMIN', true, '2026-01-01 08:00:00'),
+('Marcin Mod', 'marcin.mod@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'ADMIN', true, '2026-01-05 09:00:00');
 
 -- ==========================================
 -- 2. TABELA: properties (Nieruchomości - host_id: 1-4)
