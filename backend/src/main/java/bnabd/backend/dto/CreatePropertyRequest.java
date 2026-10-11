@@ -5,11 +5,13 @@ import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 
 public record CreatePropertyRequest(
         @NotBlank(message = "Tytul oferty jest wymagany")
+        @Size(max = 255, message = "Tytuł może mieć maksymalnie 255 znaków")
         String title,
         String description,
 
@@ -18,6 +20,7 @@ public record CreatePropertyRequest(
         BigDecimal pricePerNight,
 
         @NotBlank(message = "Adres jest wymagany")
+        @Size(max = 500, message = "Adres może mieć maksymalnie 500 znaków")
         String address,
 
         Boolean isAvailable,
@@ -36,6 +39,7 @@ public record CreatePropertyRequest(
         Integer numOfBaths,
 
         @NotBlank(message = "Miasto jest wymagane")
+        @Size(max = 100, message = "Miasto może mieć maksymalnie 100 znaków")
         String city,
 
         PropertyCategory category
