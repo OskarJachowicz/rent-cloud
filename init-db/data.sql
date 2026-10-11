@@ -45,34 +45,34 @@ INSERT INTO property_images (property_id, image_url, is_main) VALUES
 (10, 'https://example.com/img/prop10_main.jpg', true);
 
 -- ==========================================
--- 4. TABELA: bookings (Aktywne rezerwacje - przyszłość 2026)
+-- 4. TABELA: bookings (Daty przyszłe względem inicjalizacji bazy)
 -- ==========================================
 INSERT INTO bookings (property_id, client_id, start_date, end_date, total_price, status) VALUES
-(1, 5, '2026-07-15', '2026-07-20', 1750.00, 'CONFIRMED'),
-(2, 6, '2026-07-18', '2026-07-22', 720.00, 'CONFIRMED'),
-(3, 7, '2026-08-01', '2026-08-05', 1160.00, 'PENDING'),
-(4, 8, '2026-08-10', '2026-08-12', 440.00, 'CONFIRMED'),
-(5, 5, '2026-09-01', '2026-09-07', 3900.00, 'CONFIRMED'),
-(6, 6, '2026-07-25', '2026-07-30', 2000.00, 'CANCELLED'),
-(7, 7, '2026-08-15', '2026-08-20', 2750.00, 'CONFIRMED'),
-(8, 8, '2026-07-01', '2026-07-05', 1920.00, 'PENDING'),
-(9, 5, '2026-10-05', '2026-10-08', 780.00, 'CONFIRMED'),
-(10, 6, '2026-08-20', '2026-08-25', 6000.00, 'CONFIRMED');
+(1, 5, CURRENT_DATE + 30, CURRENT_DATE + 35, 1750.00, 'CONFIRMED'),
+(2, 6, CURRENT_DATE + 40, CURRENT_DATE + 44, 720.00, 'CONFIRMED'),
+(3, 7, CURRENT_DATE + 50, CURRENT_DATE + 54, 1160.00, 'PENDING'),
+(4, 8, CURRENT_DATE + 60, CURRENT_DATE + 62, 440.00, 'CONFIRMED'),
+(5, 5, CURRENT_DATE + 70, CURRENT_DATE + 76, 3900.00, 'CONFIRMED'),
+(6, 6, CURRENT_DATE + 80, CURRENT_DATE + 85, 2000.00, 'CANCELLED'),
+(7, 7, CURRENT_DATE + 90, CURRENT_DATE + 95, 2750.00, 'CONFIRMED'),
+(8, 8, CURRENT_DATE + 100, CURRENT_DATE + 104, 1920.00, 'PENDING'),
+(9, 5, CURRENT_DATE + 110, CURRENT_DATE + 113, 780.00, 'CONFIRMED'),
+(10, 6, CURRENT_DATE + 120, CURRENT_DATE + 125, 6000.00, 'CONFIRMED');
 
 -- ==========================================
--- 5. TABELA: archived_bookings (Historia - przeszłość 2026)
+-- 5. TABELA: archived_bookings (Historia względem daty inicjalizacji)
 -- ==========================================
 INSERT INTO archived_bookings (property_id, user_id, property_title, start_date, end_date, total_price, status, archived_at) VALUES
-(1, 5, 'Apartament z widokiem na Pałac', '2026-05-01', '2026-05-05', 1400.00, 'COMPLETED', '2026-05-06 01:00:00'),
-(2, 6, 'Przytulna kawalerka na Pragas', '2026-04-10', '2026-04-12', 360.00, 'COMPLETED', '2026-04-13 01:00:00'),
-(3, 7, 'Nowoczesny Loft blisko Rynku', '2026-05-10', '2026-05-15', 1450.00, 'COMPLETED', '2026-05-16 01:00:00'),
-(4, 8, 'Studio na Kazimierzu', '2026-03-20', '2026-03-22', 440.00, 'COMPLETED', '2026-03-23 01:00:00'),
-(5, 5, 'Dom nad samym jeziorem', '2026-05-20', '2026-05-25', 3250.00, 'COMPLETED', '2026-05-26 01:00:00'),
-(6, 6, 'Chata w lesie', '2026-02-15', '2026-02-20', 2000.00, 'COMPLETED', '2026-02-21 01:00:00'),
-(7, 7, 'Apartament Baltic View', '2026-05-01', '2026-05-04', 1650.00, 'COMPLETED', '2026-05-05 01:00:00'),
-(8, 8, 'Designerskie mieszkanie przy molo', '2026-04-01', '2026-04-05', 1920.00, 'COMPLETED', '2026-04-06 01:00:00'),
-(9, 5, 'Apartament Retro we Wrocławiu', '2026-05-12', '2026-05-15', 780.00, 'COMPLETED', '2026-05-16 01:00:00'),
-(10, 6, 'Willa Pod Gwiazdami', '2026-05-01', '2026-05-03', 2400.00, 'COMPLETED', '2026-05-04 01:00:00');
+(1, 5, 'Apartament z widokiem na Pałac', CURRENT_DATE - 160, CURRENT_DATE - 156, 1400.00, 'COMPLETED', CURRENT_TIMESTAMP - INTERVAL '155 days'),
+(2, 6, 'Przytulna kawalerka na Pragas', CURRENT_DATE - 150, CURRENT_DATE - 148, 360.00, 'COMPLETED', CURRENT_TIMESTAMP - INTERVAL '147 days'),
+(3, 7, 'Nowoczesny Loft blisko Rynku', CURRENT_DATE - 140, CURRENT_DATE - 135, 1450.00, 'COMPLETED', CURRENT_TIMESTAMP - INTERVAL '134 days'),
+(4, 8, 'Studio na Kazimierzu', CURRENT_DATE - 130, CURRENT_DATE - 128, 440.00, 'COMPLETED', CURRENT_TIMESTAMP - INTERVAL '127 days'),
+(5, 5, 'Dom nad samym jeziorem', CURRENT_DATE - 120, CURRENT_DATE - 115, 3250.00, 'COMPLETED', CURRENT_TIMESTAMP - INTERVAL '114 days'),
+(6, 6, 'Chata w lesie', CURRENT_DATE - 110, CURRENT_DATE - 105, 2000.00, 'COMPLETED', CURRENT_TIMESTAMP - INTERVAL '104 days'),
+(7, 7, 'Apartament Baltic View', CURRENT_DATE - 100, CURRENT_DATE - 97, 1650.00, 'COMPLETED', CURRENT_TIMESTAMP - INTERVAL '96 days'),
+(8, 8, 'Designerskie mieszkanie przy molo', CURRENT_DATE - 90, CURRENT_DATE - 86, 1920.00, 'COMPLETED', CURRENT_TIMESTAMP - INTERVAL '85 days'),
+(9, 5, 'Apartament Retro we Wrocławiu', CURRENT_DATE - 80, CURRENT_DATE - 77, 780.00, 'COMPLETED', CURRENT_TIMESTAMP - INTERVAL '76 days'),
+(10, 6, 'Willa Pod Gwiazdami', CURRENT_DATE - 70, CURRENT_DATE - 68, 2400.00, 'COMPLETED', CURRENT_TIMESTAMP - INTERVAL '67 days');
 
 -- ==========================================
 -- 6. TABELA: reviews (Opinie - średnie wyliczone matematycznie)
