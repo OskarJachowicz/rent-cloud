@@ -7,7 +7,6 @@ import bnabd.backend.dto.UpdatePropertyRequest;
 import bnabd.backend.entity.Booking;
 import bnabd.backend.entity.BookingStatus;
 import bnabd.backend.entity.Property;
-import bnabd.backend.entity.Review;
 import bnabd.backend.entity.Role;
 import bnabd.backend.entity.User;
 import bnabd.backend.repository.BookingRepository;
@@ -15,6 +14,7 @@ import bnabd.backend.repository.PropertyImageRepository;
 import bnabd.backend.repository.PropertyRepository;
 import bnabd.backend.repository.UserRepository;
 import bnabd.backend.repository.ReviewRepository;
+import bnabd.backend.repository.PropertyRatingSummary;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -179,14 +179,25 @@ public class PropertyService {
 
     // Mapowanie encji na DTO
     public PropertyDto mapToDto(Property property) {
-        return mapToDto(property, getMainImageUrls(List.of(property.getId())).get(property.getId()));
+        Long propertyId = property.getId();
+        return mapToDto(
+                property,
+                getMainImageUrls(List.of(propertyId)).get(propertyId),
+                getAverageRatings(List.of(propertyId)).get(propertyId)
+        );
     }
 
     public List<PropertyDto> mapToDtos(List<Property> properties) {
-        Map<Long, String> mainImageUrls = getMainImageUrls(properties.stream().map(Property::getId).toList());
+        List<Long> propertyIds = properties.stream().map(Property::getId).toList();
+        Map<Long, String> mainImageUrls = getMainImageUrls(propertyIds);
+        Map<Long, Double> averageRatings = getAverageRatings(propertyIds);
 
         return properties.stream()
-                .map(property -> mapToDto(property, mainImageUrls.get(property.getId())))
+                .map(property -> mapToDto(
+                        property,
+                        mainImageUrls.get(property.getId()),
+                        averageRatings.get(property.getId())
+                ))
                 .collect(Collectors.toList());
     }
 
@@ -201,15 +212,18 @@ public class PropertyService {
         return mainImageUrls;
     }
 
-    private PropertyDto mapToDto(Property property, String mainImageUrl) {
-        // Wszystkie opinie dla tego mieszkania
-        List<Review> reviews = reviewRepository.findAllByPropertyId(property.getId());
+    private Map<Long, Double> getAverageRatings(List<Long> propertyIds) {
+        if (propertyIds.isEmpty()) {
+            return Map.of();
+        }
 
-        // Średnia z overallRating
-        Double avgRating = reviews.stream()
-                .mapToDouble(Review::getOverallRating)
-                .average()
-                .orElse(0.0); // Jeśli brak opinii 0.0
+        Map<Long, Double> averageRatings = new HashMap<>();
+        List<PropertyRatingSummary> summaries = reviewRepository.findAverageRatingsByPropertyIds(propertyIds);
+        summaries.forEach(summary -> averageRatings.put(summary.getPropertyId(), summary.getAverageRating()));
+        return averageRatings;
+    }
+
+    private PropertyDto mapToDto(Property property, String mainImageUrl, Double averageRating) {
 
         return new PropertyDto(
                 property.getId(),
@@ -225,7 +239,7 @@ public class PropertyService {
                 property.getNumOfBeds(),
                 property.getNumOfBaths(),
                 property.getCity(),
-                avgRating,
+                averageRating == null ? 0.0 : averageRating,
                 mainImageUrl,
                 property.getCategory()
         );
@@ -264,15 +278,27 @@ public class PropertyService {
             Page<Property> properties = propertyRepository.findByFiltersAndAvailableDateRange(
                     minGuests, minPrice, maxPrice, minBedrooms, minBeds, minBaths, normalizedQuery, city, isAvailable, minRating, category, startDate, endDate, normalizedSortBy, unsortedPageable
             );
-            Map<Long, String> mainImageUrls = getMainImageUrls(properties.getContent().stream().map(Property::getId).toList());
-            return properties.map(property -> mapToDto(property, mainImageUrls.get(property.getId())));
+            List<Long> propertyIds = properties.getContent().stream().map(Property::getId).toList();
+            Map<Long, String> mainImageUrls = getMainImageUrls(propertyIds);
+            Map<Long, Double> averageRatings = getAverageRatings(propertyIds);
+            return properties.map(property -> mapToDto(
+                    property,
+                    mainImageUrls.get(property.getId()),
+                    averageRatings.get(property.getId())
+            ));
         }
 
         Page<Property> properties = propertyRepository.findByFilters(
                 minGuests, minPrice, maxPrice, minBedrooms, minBeds, minBaths, normalizedQuery, city, isAvailable, minRating, category, normalizedSortBy, unsortedPageable
         );
-        Map<Long, String> mainImageUrls = getMainImageUrls(properties.getContent().stream().map(Property::getId).toList());
-        return properties.map(property -> mapToDto(property, mainImageUrls.get(property.getId())));
+        List<Long> propertyIds = properties.getContent().stream().map(Property::getId).toList();
+        Map<Long, String> mainImageUrls = getMainImageUrls(propertyIds);
+        Map<Long, Double> averageRatings = getAverageRatings(propertyIds);
+        return properties.map(property -> mapToDto(
+                property,
+                mainImageUrls.get(property.getId()),
+                averageRatings.get(property.getId())
+        ));
     }
 
     private String normalizeSortBy(String sortBy) {
