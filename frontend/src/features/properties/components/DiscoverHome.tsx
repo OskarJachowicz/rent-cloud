@@ -126,7 +126,6 @@ function DiscoverHome() {
                     startDate: hasDateRange ? appliedFilters.startDate : undefined,
                     endDate: hasDateRange ? appliedFilters.endDate : undefined,
                     category: appliedFilters.category,
-                    isAvailable: true,
                 });
 
                 if (isMounted) {

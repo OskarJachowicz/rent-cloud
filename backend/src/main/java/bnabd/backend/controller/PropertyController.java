@@ -44,7 +44,6 @@ public class PropertyController {
             @RequestParam(required = false) @PositiveOrZero(message = "Minimalna liczba łazienek nie może być ujemna") Integer minBaths,
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String city,
-            @RequestParam(required = false) Boolean isAvailable,
             @RequestParam(required = false) @Min(value = 1) @Max(value = 5) Double minRating,
             @RequestParam(required = false) PropertyCategory category, // <--- DODANY PARAMETR
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
@@ -60,7 +59,6 @@ public class PropertyController {
                 minBaths,
                 q,
                 city,
-                isAvailable,
                 minRating,
                 startDate,
                 endDate,

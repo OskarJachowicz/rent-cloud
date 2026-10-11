@@ -262,7 +262,6 @@ public class PropertyService {
             Integer minBaths,
             String query,
             String city,
-            Boolean isAvailable,
             Double minRating,
             LocalDate startDate,
             LocalDate endDate,
@@ -278,7 +277,7 @@ public class PropertyService {
 
         if (startDate != null) {
             Page<Property> properties = propertyRepository.findByFiltersAndAvailableDateRange(
-                    minGuests, minPrice, maxPrice, minBedrooms, minBeds, minBaths, normalizedQuery, city, isAvailable, minRating, category, startDate, endDate, normalizedSortBy, unsortedPageable
+                    minGuests, minPrice, maxPrice, minBedrooms, minBeds, minBaths, normalizedQuery, city, minRating, category, startDate, endDate, normalizedSortBy, unsortedPageable
             );
             List<Long> propertyIds = properties.getContent().stream().map(Property::getId).toList();
             Map<Long, String> mainImageUrls = getMainImageUrls(propertyIds);
@@ -291,7 +290,7 @@ public class PropertyService {
         }
 
         Page<Property> properties = propertyRepository.findByFilters(
-                minGuests, minPrice, maxPrice, minBedrooms, minBeds, minBaths, normalizedQuery, city, isAvailable, minRating, category, normalizedSortBy, unsortedPageable
+                minGuests, minPrice, maxPrice, minBedrooms, minBeds, minBaths, normalizedQuery, city, minRating, category, normalizedSortBy, unsortedPageable
         );
         List<Long> propertyIds = properties.getContent().stream().map(Property::getId).toList();
         Map<Long, String> mainImageUrls = getMainImageUrls(propertyIds);

@@ -28,7 +28,7 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             "(:query IS NULL OR LOWER(p.title) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%')) " +
             "OR LOWER(p.city) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%'))) AND " +
             "(:city IS NULL OR LOWER(p.city) = LOWER(CAST(:city AS string))) AND " +
-            "(:isAvailable IS NULL OR p.isAvailable = :isAvailable) AND " +
+            "p.isAvailable = TRUE AND " +
             "(:minRating IS NULL OR (SELECT COALESCE(AVG(r.overallRating), 0.0) FROM Review r WHERE r.property.id = p.id) >= :minRating) AND " +
             "(:category IS NULL OR p.category = :category) " +
             "ORDER BY " +
@@ -46,7 +46,6 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             @Param("minBaths") Integer minBaths,
             @Param("query") String query,
             @Param("city") String city,
-            @Param("isAvailable") Boolean isAvailable,
             @Param("minRating") Double minRating,
             @Param("category") PropertyCategory category,
             @Param("sortBy") String sortBy,
@@ -63,7 +62,7 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             "(:query IS NULL OR LOWER(p.title) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%')) " +
             "OR LOWER(p.city) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%'))) AND " +
             "(:city IS NULL OR LOWER(p.city) = LOWER(CAST(:city AS string))) AND " +
-            "(:isAvailable IS NULL OR p.isAvailable = :isAvailable) AND " +
+            "p.isAvailable = TRUE AND " +
             "(:minRating IS NULL OR (SELECT COALESCE(AVG(r.overallRating), 0.0) FROM Review r WHERE r.property.id = p.id) >= :minRating) AND " +
             "(:category IS NULL OR p.category = :category) AND " +
             "NOT EXISTS (" +
@@ -86,7 +85,6 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             @Param("minBaths") Integer minBaths,
             @Param("query") String query,
             @Param("city") String city,
-            @Param("isAvailable") Boolean isAvailable,
             @Param("minRating") Double minRating,
             @Param("category") PropertyCategory category,
             @Param("startDate") LocalDate startDate,

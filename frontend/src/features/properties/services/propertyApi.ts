@@ -15,7 +15,6 @@ type SearchPropertiesParams = {
     minBaths?: number;
     startDate?: string;
     endDate?: string;
-    isAvailable?: boolean;
     category?: string;
 };
 
@@ -68,7 +67,6 @@ export async function getProperties(params: SearchPropertiesParams = {}) {
             minBaths: params.minBaths ?? undefined,
             startDate: params.startDate || undefined,
             endDate: params.endDate || undefined,
-            isAvailable: params.isAvailable ?? undefined,
             category: params.category || undefined,
         },
     });

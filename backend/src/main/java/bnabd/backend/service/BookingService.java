@@ -44,6 +44,10 @@ public class BookingService {
         Property property = propertyRepository.findById(dto.propertyId())
                 .orElseThrow(() -> new RuntimeException("Nie znaleziono nieruchomości"));
 
+        if (!Boolean.TRUE.equals(property.getIsAvailable())) {
+            throw new IllegalArgumentException("Ta oferta nie przyjmuje obecnie rezerwacji.");
+        }
+
         if (dto.guestCount() == null || dto.guestCount() < 1) {
             throw new IllegalArgumentException("Rezerwacja musi obejmować co najmniej jednego gościa.");
         }
