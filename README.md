@@ -4,14 +4,14 @@ Aby uruchomić projekt lokalnie na swoim komputerze, wykonaj poniższe kroki:
 
 ### 1. Wymagania wstępne
 Upewnij się, że masz zainstalowane:
-* Node.js (wersja 18 lub nowsza)
-* Java JDK (wersja 17 lub 21)
+* Node.js (wersja 20.19 lub nowsza z linii 20, albo 22.12 lub nowsza)
+* Java JDK 21
 * Docker & Docker Desktop
 
 ### 2. Klonowanie repozytorium
 ```bash
-git clone [https://github.com/TWOJ-LOGIN/airbnb-clone.git](https://github.com/TWOJ-LOGIN/airbnb-clone.git)
-cd airbnb-clone
+git clone https://github.com/OskarJachowicz/rent-cloud.git
+cd rent-cloud
 ```
 
 ### 3. Baza danych (Docker)
@@ -42,7 +42,7 @@ Otwórz nowy terminal, przejdź do folderu frontendowego i uruchom serwer dewelo
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
