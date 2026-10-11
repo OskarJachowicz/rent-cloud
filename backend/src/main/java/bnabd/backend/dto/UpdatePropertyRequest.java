@@ -1,9 +1,10 @@
 package bnabd.backend.dto;
 
 import bnabd.backend.entity.PropertyCategory;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
 
@@ -12,12 +13,14 @@ public record UpdatePropertyRequest(
         String title,
         String description,
 
-        @Positive(message = "Cena za noc musi byc wieksza od zera")
+        @NotNull(message = "Cena za noc jest wymagana")
+        @DecimalMin(value = "0.01", message = "Cena za noc musi wynosić co najmniej 0,01")
         BigDecimal pricePerNight,
 
         String address,
         Boolean isAvailable,
 
+        @NotNull(message = "Maksymalna liczba gości jest wymagana")
         @Min(value = 1, message = "Maksymalna liczba gosci to minimum 1 osoba")
         Integer maxGuests,
 

@@ -85,7 +85,9 @@ public class PropertyService {
         property.setTitle(request.title().trim());
         property.setDescription(request.description());
         property.setPricePerNight(request.pricePerNight());
-        property.setIsAvailable(request.isAvailable() == null || request.isAvailable());
+        if (request.isAvailable() != null) {
+            property.setIsAvailable(request.isAvailable());
+        }
         property.setMaxGuests(request.maxGuests());
         property.setNumOfBedrooms(defaultToZero(request.numOfBedrooms()));
         property.setNumOfBeds(defaultToZero(request.numOfBeds()));
