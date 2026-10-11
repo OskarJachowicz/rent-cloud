@@ -1,6 +1,7 @@
 import api from '../../../lib/axios';
 import type {
     ChangeEmailRequest,
+    ChangeEmailResponse,
     ChangePasswordRequest,
     HostRoleRequest,
     UpdateProfileRequest,
@@ -8,6 +9,7 @@ import type {
 } from '../types';
 import type { PropertyDto } from '../../properties/types';
 import { mapPropertyDtoToListing } from '../../properties/services/propertyApi';
+import { setJwtToken } from '../../../lib/authToken';
 
 export const userApi = {
     async getCurrentUser() {
@@ -25,8 +27,9 @@ export const userApi = {
     },
 
     async changeEmail(data: ChangeEmailRequest) {
-        const response = await api.put<UserProfile>('/users/me/email', data);
-        return response.data;
+        const response = await api.put<ChangeEmailResponse>('/users/me/email', data);
+        setJwtToken(response.data.token);
+        return response.data.user;
     },
 
     async requestHostRole() {

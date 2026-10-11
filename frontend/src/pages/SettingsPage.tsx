@@ -173,7 +173,7 @@ export default function SettingsPage() {
                 oldPassword: emailForm.oldPassword,
             });
             setEmailForm({ newEmail: updatedUser.email, oldPassword: '' });
-            setEmailMessage('Adres email zostal zmieniony. Przy kolejnym logowaniu uzyj nowego adresu.');
+            setEmailMessage('Adres email został zmieniony. Zmiana obowiązuje od razu.');
         } catch {
             setEmailError('Nie udalo sie zmienic adresu email. Sprawdz obecne haslo i sproboj ponownie.');
         } finally {

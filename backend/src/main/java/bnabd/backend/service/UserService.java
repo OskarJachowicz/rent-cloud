@@ -1,6 +1,8 @@
 package bnabd.backend.service;
 
+import bnabd.backend.config.JwtService;
 import bnabd.backend.dto.ChangeEmailRequest;
+import bnabd.backend.dto.ChangeEmailResponse;
 import bnabd.backend.dto.ChangePasswordRequest;
 import bnabd.backend.dto.UpdateProfileRequest;
 import bnabd.backend.dto.UserDto;
@@ -15,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Locale;
 
 @Service
 @RequiredArgsConstructor
@@ -24,6 +27,7 @@ public class UserService {
     private final PropertyRepository propertyRepository;
     private final PropertyService propertyService;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     // Pobieranie danych zalogowanego użytkownika
     public UserDto getCurrentUser(String email) {
@@ -66,7 +70,7 @@ public class UserService {
     }
 
     @Transactional
-    public UserDto changeEmail(String email, ChangeEmailRequest request) {
+    public ChangeEmailResponse changeEmail(String email, ChangeEmailRequest request) {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("Nie znaleziono uzytkownika"));
 
@@ -74,20 +78,21 @@ public class UserService {
             throw new IllegalArgumentException("Podane obecne haslo jest niepoprawne.");
         }
 
-        String newEmail = request.newEmail().trim();
+        String newEmail = request.newEmail().trim().toLowerCase(Locale.ROOT);
 
         if (newEmail.isEmpty()) {
             throw new IllegalArgumentException("Nowy adres email nie moze byc pusty.");
         }
 
         if (!newEmail.equalsIgnoreCase(user.getEmail())) {
-            userRepository.findByEmail(newEmail).ifPresent(existingUser -> {
+            userRepository.findByEmailIgnoreCase(newEmail).ifPresent(existingUser -> {
                 throw new IllegalArgumentException("Ten adres email jest juz zajety.");
             });
         }
 
         user.setEmail(newEmail);
-        return mapToDto(userRepository.save(user));
+        User updatedUser = userRepository.save(user);
+        return new ChangeEmailResponse(mapToDto(updatedUser), jwtService.generateToken(updatedUser));
     }
 
     // Pobieranie ulubionych nieruchomości

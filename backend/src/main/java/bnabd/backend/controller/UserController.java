@@ -1,6 +1,7 @@
 package bnabd.backend.controller;
 
 import bnabd.backend.dto.ChangeEmailRequest;
+import bnabd.backend.dto.ChangeEmailResponse;
 import bnabd.backend.dto.ChangePasswordRequest;
 import bnabd.backend.dto.HostRoleRequestDto;
 import bnabd.backend.dto.UpdateProfileRequest;
@@ -47,11 +48,10 @@ public class UserController {
     }
 
     @PutMapping("/me/email")
-    public ResponseEntity<UserDto> changeEmail(
+    public ResponseEntity<ChangeEmailResponse> changeEmail(
             @Valid @RequestBody ChangeEmailRequest changeEmailRequest,
             Principal principal) {
-        UserDto updatedUser = userService.changeEmail(principal.getName(), changeEmailRequest);
-        return ResponseEntity.ok(updatedUser);
+        return ResponseEntity.ok(userService.changeEmail(principal.getName(), changeEmailRequest));
     }
 
     @PostMapping("/me/host-role-request")

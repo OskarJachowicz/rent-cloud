@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 @RestController
 @RequestMapping("/api/admin/users")
@@ -44,20 +45,25 @@ public class AdminController {
             @Valid @RequestBody AdminUpdateUserRequest request,
             Authentication authentication) {
         User user = findUserById(id);
-        String email = request.email().trim();
+        String email = request.email().trim().toLowerCase(Locale.ROOT);
         String currentUserEmail = getAuthenticatedEmail(authentication);
 
-        userRepository.findByEmail(email)
+        userRepository.findByEmailIgnoreCase(email)
                 .filter(existingUser -> !existingUser.getId().equals(id))
                 .ifPresent(existingUser -> {
                     throw new IllegalArgumentException("Uzytkownik o takim emailu juz istnieje");
                 });
 
-        if (currentUserEmail.equals(user.getEmail()) && Boolean.FALSE.equals(request.isActive())) {
+        boolean isCurrentUser = currentUserEmail.equalsIgnoreCase(user.getEmail());
+        if (isCurrentUser && !email.equals(user.getEmail())) {
+            throw new IllegalArgumentException("Własny adres e-mail zmień w ustawieniach konta.");
+        }
+
+        if (isCurrentUser && Boolean.FALSE.equals(request.isActive())) {
             throw new IllegalArgumentException("Nie mozna dezaktywowac wlasnego konta administratora");
         }
 
-        if (currentUserEmail.equals(user.getEmail()) && !request.role().name().equals("ADMIN")) {
+        if (isCurrentUser && !request.role().name().equals("ADMIN")) {
             throw new IllegalArgumentException("Nie mozna odebrac sobie roli administratora");
         }
 

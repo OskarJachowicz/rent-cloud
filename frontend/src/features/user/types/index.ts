@@ -20,6 +20,11 @@ export type ChangeEmailRequest = {
     newEmail: string;
 };
 
+export type ChangeEmailResponse = {
+    user: UserProfile;
+    token: string;
+};
+
 export type HostRoleRequestStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 
 export type HostRoleRequest = {
