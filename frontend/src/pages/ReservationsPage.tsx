@@ -10,7 +10,7 @@ import {
     type ArchivedBookingDto,
     type BookingDto,
 } from '../features/bookings/services/bookingApi';
-import { getPropertyById, getPropertyImages } from '../features/properties/services/propertyApi';
+import { getPropertyById } from '../features/properties/services/propertyApi';
 import type { PropertyDto } from '../features/properties/types';
 import { createReview, getMyReviews } from '../features/reviews/services/reviewApi';
 import { getJwtToken } from '../lib/authToken';
@@ -106,18 +106,22 @@ export default function ReservationsPage() {
                     }),
                 ];
 
+                const propertyRequests = new Map<number, ReturnType<typeof getPropertyById>>();
                 const reservationsWithProperties = await Promise.all(
                     rawReservations.map(async (reservation) => {
                         try {
-                            const [property, images] = await Promise.all([
-                                getPropertyById(reservation.propertyId),
-                                getPropertyImages(reservation.propertyId).catch(() => []),
-                            ]);
+                            let propertyRequest = propertyRequests.get(reservation.propertyId);
+                            if (!propertyRequest) {
+                                propertyRequest = getPropertyById(reservation.propertyId);
+                                propertyRequests.set(reservation.propertyId, propertyRequest);
+                            }
+
+                            const property = await propertyRequest;
 
                             return {
                                 ...reservation,
                                 property,
-                                imageUrl: getMainImageUrl(images),
+                                imageUrl: property.mainImageUrl,
                                 propertyTitle: property.title,
                             };
                         } catch {
@@ -476,10 +480,6 @@ function getStatusMeta(status: string) {
         default:
             return { label: 'Wkrótce', className: 'pendingStatus' };
     }
-}
-
-function getMainImageUrl(images: Array<{ imageUrl: string; isMain: boolean | null }>) {
-    return images.find((image) => image.isMain)?.imageUrl ?? images[0]?.imageUrl ?? null;
 }
 
 function validateReviewForm(form: ReviewForm) {
