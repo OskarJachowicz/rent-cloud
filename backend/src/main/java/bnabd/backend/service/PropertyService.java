@@ -37,6 +37,7 @@ public class PropertyService {
     private final UserRepository userRepository;
     private final ReviewRepository reviewRepository;
     private final PropertyImageRepository propertyImageRepository;
+    private final PropertyImageService propertyImageService;
     private final BookingRepository bookingRepository;
     private final NominatimGeocodingService nominatimGeocodingService;
 
@@ -143,6 +144,7 @@ public class PropertyService {
             throw new IllegalArgumentException("Nie mozna usunac ogloszenia, ktore ma aktywne lub zakonczone rezerwacje.");
         }
 
+        propertyImageService.deleteUploadedFilesForProperty(id);
         propertyImageRepository.deleteAllByPropertyId(id);
         reviewRepository.deleteAllByPropertyId(id);
         bookingRepository.deleteAllByPropertyId(id);

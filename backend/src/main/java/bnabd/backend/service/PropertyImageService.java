@@ -134,23 +134,34 @@ public class PropertyImageService {
             }
         }
 
-        String ownedUploadPrefix = PUBLIC_UPLOADS_BASE_URL + "/" + property.getId() + "/";
-        if (imageUrl != null && imageUrl.startsWith(ownedUploadPrefix)) {
-            String filename = imageUrl.substring(ownedUploadPrefix.length());
-            Path propertyUploadsPath = UPLOADS_ROOT.resolve(String.valueOf(property.getId()))
-                    .toAbsolutePath()
-                    .normalize();
-            Path filePath = propertyUploadsPath.resolve(filename).normalize();
+        deleteUploadedImageFile(property.getId(), imageUrl);
+    }
 
-            if (!filePath.startsWith(propertyUploadsPath) || filePath.equals(propertyUploadsPath)) {
-                return;
-            }
+    public void deleteUploadedFilesForProperty(Long propertyId) {
+        propertyImageRepository.findAllByPropertyId(propertyId)
+                .forEach(image -> deleteUploadedImageFile(propertyId, image.getImageUrl()));
+    }
 
-            try {
-                Files.deleteIfExists(filePath);
-            } catch (IOException e) {
-                System.err.println("Nie udało się usunąć fizycznego pliku: " + filePath);
-            }
+    private void deleteUploadedImageFile(Long propertyId, String imageUrl) {
+        String ownedUploadPrefix = PUBLIC_UPLOADS_BASE_URL + "/" + propertyId + "/";
+        if (imageUrl == null || !imageUrl.startsWith(ownedUploadPrefix)) {
+            return;
+        }
+
+        String filename = imageUrl.substring(ownedUploadPrefix.length());
+        Path propertyUploadsPath = UPLOADS_ROOT.resolve(String.valueOf(propertyId))
+                .toAbsolutePath()
+                .normalize();
+        Path filePath = propertyUploadsPath.resolve(filename).normalize();
+
+        if (!filePath.startsWith(propertyUploadsPath) || filePath.equals(propertyUploadsPath)) {
+            return;
+        }
+
+        try {
+            Files.deleteIfExists(filePath);
+        } catch (IOException e) {
+            System.err.println("Nie udało się usunąć fizycznego pliku: " + filePath);
         }
     }
 
