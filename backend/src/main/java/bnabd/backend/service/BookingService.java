@@ -208,10 +208,11 @@ public class BookingService {
     public void archivePastBookings() {
         LocalDate today = LocalDate.now();
 
-        // Pobieranie rezerwacji, których endDate minął i nie są anulowane
-        List<Booking> expiredBookings = bookingRepository.findAll().stream()
-                .filter(b -> b.getEndDate().isBefore(today) && b.getStatus() == BookingStatus.CONFIRMED)
-                .toList();
+        // Pobierz z bazy tylko potwierdzone rezerwacje, które już się zakończyły.
+        List<Booking> expiredBookings = bookingRepository.findAllByEndDateBeforeAndStatus(
+                today,
+                BookingStatus.CONFIRMED
+        );
 
         for (Booking booking : expiredBookings) {
             ArchivedBooking archive = new ArchivedBooking();

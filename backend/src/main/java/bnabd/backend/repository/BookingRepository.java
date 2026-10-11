@@ -1,6 +1,7 @@
 package bnabd.backend.repository;
 
 import bnabd.backend.entity.Booking;
+import bnabd.backend.entity.BookingStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -12,6 +13,7 @@ import java.util.List;
 public interface BookingRepository extends JpaRepository<Booking, Long> {
     List<Booking> findAllByClientId(Long clientId);
     List<Booking> findAllByPropertyId(Long propertyId);
+    List<Booking> findAllByEndDateBeforeAndStatus(LocalDate endDate, BookingStatus status);
     void deleteAllByPropertyId(Long propertyId);
 
     // Sprawdzenie czy istnieje rezerwacja w danym terminie
