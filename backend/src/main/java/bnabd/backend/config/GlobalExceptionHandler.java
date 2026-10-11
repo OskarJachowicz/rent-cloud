@@ -75,11 +75,20 @@ public class GlobalExceptionHandler {
     // Błędy bazodanowe (np. gdy ktoś próbuje zarejestrować zajęty e-mail)
     @ExceptionHandler(org.springframework.dao.DataIntegrityViolationException.class)
     public ResponseEntity<ErrorResponse> handleDataIntegrity(org.springframework.dao.DataIntegrityViolationException ex) {
+        String databaseMessage = ex.getMostSpecificCause().getMessage();
+        String message = "Nie można zapisać danych z powodu konfliktu w bazie.";
+
+        if (databaseMessage != null && databaseMessage.contains("users_email_key")) {
+            message = "Ten adres e-mail jest już zajęty przez innego użytkownika.";
+        } else if (databaseMessage != null && databaseMessage.contains("uk_review_property_client")) {
+            message = "Możesz dodać tylko jedną opinię dla tej oferty.";
+        }
+
         ErrorResponse errorResponse = new ErrorResponse(
                 LocalDateTime.now(),
                 HttpStatus.CONFLICT.value(),              // Kod 409 Conflict
                 HttpStatus.CONFLICT.getReasonPhrase(),
-                "Ten adres e-mail jest już zajęty przez innego użytkownika."
+                message
         );
         return new ResponseEntity<>(errorResponse, HttpStatus.CONFLICT);
     }
