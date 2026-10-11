@@ -9,8 +9,10 @@ import bnabd.backend.repository.MessageRepository;
 import bnabd.backend.repository.PropertyRepository;
 import bnabd.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -32,6 +34,18 @@ public class MessageService {
 
         Property property = propertyRepository.findById(dto.propertyId())
                 .orElseThrow(() -> new RuntimeException("Nie znaleziono nieruchomości"));
+
+        if (sender.getId().equals(receiver.getId())) {
+            throw new IllegalArgumentException("Nie można wysłać wiadomości do siebie.");
+        }
+
+        Long hostId = property.getHost().getId();
+        if (!hostId.equals(sender.getId()) && !hostId.equals(receiver.getId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "W rozmowie dotyczącej oferty musi uczestniczyć jej gospodarz."
+            );
+        }
 
         if (dto.content() == null || dto.content().trim().isEmpty()) {
             throw new IllegalArgumentException("Treść wiadomości nie może być pusta.");
