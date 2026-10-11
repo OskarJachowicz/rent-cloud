@@ -5,7 +5,10 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "reviews")
+@Table(name = "reviews", uniqueConstraints = @UniqueConstraint(
+        name = "uk_review_property_client",
+        columnNames = {"property_id", "client_id"}
+))
 @Data
 public class Review {
 

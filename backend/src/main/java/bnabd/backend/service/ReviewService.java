@@ -48,6 +48,10 @@ public class ReviewService {
             throw new RuntimeException("Możesz ocenić tylko te miejsca, w których zakończyłeś pobyt.");
         }
 
+        if (reviewRepository.existsByPropertyIdAndClientId(property.getId(), client.getId())) {
+            throw new IllegalArgumentException("Możesz dodać tylko jedną opinię dla tej oferty.");
+        }
+
         // Obliczanie średniej (oceny ogólnej)
         double overallRating = (dto.cleanlinessRating() + dto.communicationRating() +
                 dto.locationRating() + dto.valueRating()) / 4.0;

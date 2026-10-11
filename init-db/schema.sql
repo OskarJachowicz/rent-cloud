@@ -122,7 +122,8 @@ CREATE TABLE reviews (
     CONSTRAINT fk_reviews_property FOREIGN KEY (property_id)
         REFERENCES properties(id) ON DELETE CASCADE,
     CONSTRAINT fk_reviews_client FOREIGN KEY (client_id) 
-        REFERENCES users(id) ON DELETE CASCADE
+        REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT uk_review_property_client UNIQUE (property_id, client_id)
 );
 
 -- Tabela: Messages

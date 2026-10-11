@@ -9,6 +9,7 @@ import java.util.List;
 @Repository
 public interface ReviewRepository extends JpaRepository<Review, Long> {
     List<Review> findAllByPropertyId(Long propertyId);
+    boolean existsByPropertyIdAndClientId(Long propertyId, Long clientId);
     void deleteAllByPropertyId(Long propertyId);
     List<Review> findByClientId(Long clientId);
 }
