@@ -40,9 +40,10 @@ public class ReviewService {
         }
 
         // Sprawdzenie, czy klient faktycznie ma ten pobyt w archiwum
-        boolean hasCompletedStay = archivedBookingRepository.findAllByUserId(client.getId())
-                .stream()
-                .anyMatch(archive -> archive.getPropertyId().equals(property.getId()));
+        boolean hasCompletedStay = archivedBookingRepository.existsByUserIdAndPropertyId(
+                client.getId(),
+                property.getId()
+        );
 
         if (!hasCompletedStay) {
             throw new RuntimeException("Możesz ocenić tylko te miejsca, w których zakończyłeś pobyt.");
