@@ -134,9 +134,18 @@ public class PropertyImageService {
             }
         }
 
-        if (imageUrl != null && imageUrl.startsWith(PUBLIC_UPLOADS_BASE_URL)) {
-            String relativePathStr = imageUrl.replace(PUBLIC_UPLOADS_BASE_URL + "/", "");
-            Path filePath = UPLOADS_ROOT.resolve(relativePathStr).normalize();
+        String ownedUploadPrefix = PUBLIC_UPLOADS_BASE_URL + "/" + property.getId() + "/";
+        if (imageUrl != null && imageUrl.startsWith(ownedUploadPrefix)) {
+            String filename = imageUrl.substring(ownedUploadPrefix.length());
+            Path propertyUploadsPath = UPLOADS_ROOT.resolve(String.valueOf(property.getId()))
+                    .toAbsolutePath()
+                    .normalize();
+            Path filePath = propertyUploadsPath.resolve(filename).normalize();
+
+            if (!filePath.startsWith(propertyUploadsPath) || filePath.equals(propertyUploadsPath)) {
+                return;
+            }
+
             try {
                 Files.deleteIfExists(filePath);
             } catch (IOException e) {
