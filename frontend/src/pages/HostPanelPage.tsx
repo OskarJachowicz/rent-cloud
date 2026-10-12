@@ -750,7 +750,7 @@ function getBookedDateSet(bookings: BookingCalendarDto[]) {
     return bookedDates;
 }
 
-function isActiveOrPlannedBooking(booking: BookingDto) {
+function isActiveOrPlannedBooking(booking: { status: string }) {
     return booking.status === 'CONFIRMED';
 }
 
