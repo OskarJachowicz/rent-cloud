@@ -1,7 +1,9 @@
+import type { IconType } from 'react-icons';
+
 export type PropertyCategory = {
     id: string;
     label: string;
-    icon: string;
+    icon: IconType;
 };
 
 export type PropertyListing = {

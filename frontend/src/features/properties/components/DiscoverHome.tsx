@@ -471,7 +471,7 @@ function DiscoverHome() {
                         type="button"
                         onClick={() => handleCategoryClick(category.id)}
                     >
-                        <span aria-hidden="true">{category.icon}</span>
+                        <category.icon className={styles.categoryIcon} aria-hidden="true" />
                         {category.label}
                     </button>
                 ))}
