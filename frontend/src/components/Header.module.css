@@ -266,6 +266,29 @@
 
 }
 
+@media (min-width: 761px) and (max-width: 980px) {
+    .appHeader {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .appHeader .brand {
+        grid-column: 1 / -1;
+    }
+
+    .appHeader .mainNav {
+        min-width: 0;
+        justify-content: flex-start;
+        gap: 1.2rem;
+        flex-wrap: nowrap;
+    }
+
+    .appHeader .appActions {
+        justify-content: flex-end;
+        gap: 0.75rem;
+        flex-wrap: nowrap;
+    }
+}
+
 @media (max-width: 640px) {
     .header {
         gap: 1rem;

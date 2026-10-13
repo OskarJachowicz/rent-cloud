@@ -181,7 +181,7 @@ function Header({ mode, variant = 'auth' }: HeaderProps) {
     };
 
     return (
-        <header className={styles.header}>
+        <header className={`${styles.header} ${isApp ? styles.appHeader : ''}`}>
             <Link className={styles.brand} to="/">
                 RentCloud
             </Link>
