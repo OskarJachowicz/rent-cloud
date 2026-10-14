@@ -7,6 +7,7 @@ import CreatePropertyPage from './pages/CreatePropertyPage';
 import EditPropertyPage from './pages/EditPropertyPage';
 import FavoritesPage from './pages/FavoritesPage';
 import HostPanelPage from './pages/HostPanelPage';
+import InfoPlaceholderPage from './pages/InfoPlaceholderPage';
 import MessagesPage from './pages/MessagesPage';
 import PropertyDetailsPage from './pages/PropertyDetailsPage';
 import ReservationsPage from './pages/ReservationsPage';
@@ -50,6 +51,10 @@ const router = createBrowserRouter([
   {
     path: '/settings',
     element: <SettingsPage />,
+  },
+  {
+    path: '/pages/:slug',
+    element: <InfoPlaceholderPage />,
   },
   {
     path: '/host',

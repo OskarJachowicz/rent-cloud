@@ -1,0 +1,36 @@
+.content {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    justify-items: center;
+    gap: 1rem;
+    min-height: 20rem;
+    padding: 4rem 1.5rem;
+    text-align: center;
+}
+
+.eyebrow {
+    margin: 0;
+    color: #3b82f6;
+    font-size: 0.9rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.content h1 {
+    margin: 0;
+}
+
+.message {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.backLink {
+    margin-top: 0.5rem;
+    color: #0f5fbf;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}

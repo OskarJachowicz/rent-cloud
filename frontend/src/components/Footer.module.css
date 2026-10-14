@@ -33,6 +33,22 @@
     color: #eaf1ff;
 }
 
+.linkText {
+    display: block;
+    text-decoration: none;
+}
+
+.linkText:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.linkText:focus-visible {
+    border-radius: 0.2rem;
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
 .linkText+.linkText {
     margin-top: 1rem;
 }

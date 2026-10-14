@@ -1,7 +1,33 @@
+import { Link } from 'react-router-dom';
+
 import styles from './Footer.module.css';
 
 function Footer() {
     const year = new Date().getFullYear();
+    const sections = [
+        {
+            heading: 'Firma',
+            links: [
+                { label: 'O nas', to: '/pages/about' },
+                { label: 'Kariera', to: '/pages/careers' },
+                { label: 'Kontakt', to: '/pages/contact' },
+            ],
+        },
+        {
+            heading: 'Zasady',
+            links: [
+                { label: 'Regulamin', to: '/pages/terms' },
+                { label: 'Polityka prywatności', to: '/pages/privacy' },
+            ],
+        },
+        {
+            heading: 'Pomoc',
+            links: [
+                { label: 'Centrum pomocy', to: '/pages/help' },
+                { label: 'Zgłoś problem', to: '/pages/report' },
+            ],
+        },
+    ];
 
     return (
         <footer className={styles.footer}>
@@ -15,24 +41,16 @@ function Footer() {
                     </p>
                 </div>
 
-                <div>
-                    <div className={styles.heading}>Firma</div>
-                    <p className={styles.linkText}>O nas</p>
-                    <p className={styles.linkText}>Kariera</p>
-                    <p className={styles.linkText}>Kontakt</p>
-                </div>
-
-                <div>
-                    <div className={styles.heading}>Zasady</div>
-                    <p className={styles.linkText}>Regulamin</p>
-                    <p className={styles.linkText}>Polityka prywatności</p>
-                </div>
-
-                <div>
-                    <div className={styles.heading}>Pomoc</div>
-                    <p className={styles.linkText}>Centrum pomocy</p>
-                    <p className={styles.linkText}>Zgłoś problem</p>
-                </div>
+                {sections.map((section) => (
+                    <div key={section.heading}>
+                        <div className={styles.heading}>{section.heading}</div>
+                        {section.links.map((link) => (
+                            <Link className={styles.linkText} key={link.to} to={link.to}>
+                                {link.label}
+                            </Link>
+                        ))}
+                    </div>
+                ))}
             </div>
         </footer>
     );
