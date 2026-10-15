@@ -113,7 +113,52 @@ const pages: Record<string, InfoPageContent> = {
             },
         ],
     },
-    privacy: { title: 'Polityka prywatności' },
+    privacy: {
+        title: 'Polityka prywatności',
+        draftNotice: 'Szkic informacyjny — nie publikuj go jako kompletnej polityki. Brakuje potwierdzonej tożsamości i kontaktu administratora, podstaw prawnych dla poszczególnych celów, okresów przechowywania oraz listy dostawców i transferów danych.',
+        intro: 'Poniżej opisujemy dane, które obecna wersja aplikacji może przetwarzać. Przed uruchomieniem usługi operator musi potwierdzić te informacje i uzupełnić brakujące elementy.',
+        sections: [
+            {
+                heading: '1. Administrator danych',
+                body: 'Dane administratora, jego adres i kontakt do spraw prywatności nie zostały jeszcze podane. Przed publikacją należy wpisać pełną nazwę operatora, adres, działający kanał kontaktowy oraz dane inspektora ochrony danych, jeśli został wyznaczony.',
+            },
+            {
+                heading: '2. Jakie dane obejmuje aplikacja',
+                body: 'Kod obsługuje dane konta (imię, e-mail, rola i status konta), oferty (opis, miasto, adres, współrzędne i zdjęcia), rezerwacje (termin, liczba gości, cena i status), wiadomości, opinie, ulubione oraz prośby o rolę gospodarza. Hasła są przechowywane jako hashe, a nie w postaci jawnej.',
+            },
+            {
+                heading: '3. Cele i podstawy przetwarzania',
+                body: 'Dane są potrzebne do logowania, wyświetlania ofert, obsługi próśb o rezerwację, komunikacji, opinii i funkcji gospodarza. Administrator musi przypisać każdemu celowi właściwą podstawę prawną, określić niezbędny zakres danych i udokumentować okres ich przechowywania; tych decyzji nie da się ustalić z kodu aplikacji.',
+            },
+            {
+                heading: '4. Odbiorcy i usługi zewnętrzne',
+                body: 'Podczas tworzenia lub edycji oferty jej adres jest wysyłany do Nominatim (OpenStreetMap), aby wyznaczyć współrzędne. Przy wyświetlaniu mapy przeglądarka pobiera kafelki od OpenStreetMap. Serwer udostępnia publicznie zdjęcia dodane do ofert, dlatego nie należy umieszczać w nich poufnych informacji. Operator powinien uzupełnić listę dostawców hostingu, bazy danych, kopii zapasowych i ewentualnych transferów poza EOG.',
+                resources: [
+                    { label: 'Polityka prywatności OpenStreetMap Foundation', href: 'https://osmfoundation.org/wiki/Privacy_Policy' },
+                ],
+            },
+            {
+                heading: '5. Pliki i pamięć przeglądarki',
+                body: 'Frontend przechowuje token logowania JWT oraz ustawienia ukrytych powiadomień w localStorage przeglądarki. Nie jest to cookie, ale dane pozostają w przeglądarce do ich usunięcia lub wylogowania (token). Przed publikacją trzeba sprawdzić również konfigurację hostingu i innych usług, które mogą używać własnych plików lub identyfikatorów.',
+            },
+            {
+                heading: '6. Okres przechowywania',
+                body: 'Aplikacja nie definiuje kompletnego harmonogramu retencji dla kont, rezerwacji, wiadomości, opinii i kopii zapasowych. Operator musi ustalić okres dla każdej kategorii, zasady usunięcia konta oraz sposób ograniczenia lub anonimizacji danych, których nie trzeba już przechowywać.',
+            },
+            {
+                heading: '7. Prawa osób, których dane dotyczą',
+                body: 'Zależnie od podstawy prawnej mogą przysługiwać prawa dostępu do danych, sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia i sprzeciwu, a także prawo wniesienia skargi do organu nadzorczego. Żądania należy kierować do administratora — jego kontakt trzeba uzupełnić przed publikacją.',
+                resources: [
+                    { label: 'UODO: prawa osób i obowiązek informacyjny', href: 'https://uodo.gov.pl/pl/645/4097' },
+                    { label: 'RODO — rozporządzenie (UE) 2016/679', href: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj' },
+                ],
+            },
+            {
+                heading: '8. Co trzeba uzupełnić',
+                body: 'Przed użyciem tej strony jako właściwej informacji o prywatności należy potwierdzić administratora, cele i podstawy prawne, retencję, dostawców, zabezpieczenia, procedurę realizacji praw oraz ustawienia produkcyjnego hostingu. Wymagana jest też weryfikacja dokumentu przez administratora danych.',
+            },
+        ],
+    },
     help: { title: 'Centrum pomocy' },
     report: { title: 'Zgłoś problem' },
 };
