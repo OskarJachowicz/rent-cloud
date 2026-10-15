@@ -109,7 +109,7 @@ const pages: Record<string, InfoPageContent> = {
                 heading: '8. Informacje wymagające uzupełnienia',
                 body: 'Przed użyciem regulaminu jako wiążącego dokumentu należy podać tożsamość i dane kontaktowe operatora, ustalić kto zawiera umowę najmu, określić status gospodarzy, opłaty, odwołania, reklamacje oraz zasady odpowiedzialności. Ten szkic wymaga weryfikacji prawnej.',
                 resources: [
-                    { label: 'Ustawa o świadczeniu usług drogą elektroniczną (ISAP)', href: 'https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20020120144' },
+                    { label: 'Ustawa o świadczeniu usług drogą elektroniczną (ISAP)', href: 'https://isap.sejm.gov.pl/isap.nsf/download.xsp/WDU20240001513/T/D20241513L.pdf' },
                     { label: 'Informacje UOKiK o prawach konsumenta', href: 'https://prawakonsumenta.uokik.gov.pl/prawo-do-informacji/' },
                 ],
             },
