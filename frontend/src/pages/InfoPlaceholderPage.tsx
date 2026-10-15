@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 import Footer from '../components/Footer';
@@ -8,6 +9,7 @@ type InfoPageContent = {
     title: string;
     intro?: string;
     draftNotice?: string;
+    reportTemplate?: string;
     sections?: {
         heading: string;
         body: string;
@@ -189,12 +191,49 @@ const pages: Record<string, InfoPageContent> = {
             },
         ],
     },
-    report: { title: 'Zgłoś problem' },
+    report: {
+        title: 'Zgłoś problem',
+        intro: 'Dobry opis ułatwia odtworzenie i naprawę błędu. Formularz wysyłający zgłoszenia nie jest jeszcze podłączony, ale możesz przygotować opis według poniższego wzoru.',
+        reportTemplate: 'Strona lub adres URL:\nData i przybliżona godzina:\nUrządzenie i przeglądarka:\nKroki prowadzące do problemu:\nOczekiwany rezultat:\nRzeczywisty rezultat:',
+        sections: [
+            {
+                heading: 'Opisz problem',
+                body: 'Podaj nazwę strony, kolejność działań przed wystąpieniem błędu oraz komunikat, który widzisz. Jeśli problem pojawia się tylko czasami, napisz, jak często.',
+            },
+            {
+                heading: 'Dołącz bezpieczne szczegóły',
+                body: 'Warto podać typ urządzenia, system i nazwę przeglądarki. Zrzut ekranu może pomóc, ale przed udostępnieniem usuń z niego dane osobowe i informacje o rezerwacji.',
+            },
+            {
+                heading: 'Nie udostępniaj sekretów',
+                body: 'Nie wpisuj haseł, kodów logowania, tokenów, numerów kart ani pełnych danych dokumentów. RentCloud nigdy nie potrzebuje hasła do diagnozowania problemu.',
+            },
+            {
+                heading: 'Sprawa dotycząca rezerwacji',
+                body: 'Jeśli pytanie dotyczy terminu lub konkretnej oferty, skontaktuj się z gospodarzem w wiadomościach. Ogólny kanał wsparcia technicznego zostanie wskazany po skonfigurowaniu danych kontaktowych operatora.',
+                links: [{ label: 'Otwórz wiadomości', to: '/messages' }],
+            },
+        ],
+    },
 };
 
 export default function InfoPlaceholderPage() {
+    const [copyMessage, setCopyMessage] = useState('');
     const { slug } = useParams();
     const page = slug ? pages[slug] : undefined;
+
+    async function copyReportTemplate() {
+        try {
+            if (!navigator.clipboard?.writeText || !page?.reportTemplate) {
+                throw new Error('Clipboard is unavailable');
+            }
+
+            await navigator.clipboard.writeText(page.reportTemplate);
+            setCopyMessage('Szablon skopiowano do schowka.');
+        } catch {
+            setCopyMessage('Nie udało się skopiować. Zaznacz i skopiuj tekst ręcznie.');
+        }
+    }
 
     if (!page) {
         return (
@@ -247,6 +286,21 @@ export default function InfoPlaceholderPage() {
                 ) : (
                     <p className={styles.message}>Ta strona jest w przygotowaniu.</p>
                 )}
+                {page.reportTemplate ? (
+                    <div className={styles.reportTemplate}>
+                        <pre>{page.reportTemplate}</pre>
+                        <button
+                            className={styles.copyButton}
+                            type="button"
+                            onClick={() => void copyReportTemplate()}
+                        >
+                            Kopiuj szablon
+                        </button>
+                        <p aria-live="polite" className={styles.copyMessage}>
+                            {copyMessage}
+                        </p>
+                    </div>
+                ) : null}
                 <Link className={styles.backLink} to="/">
                     Wróć do odkrywania
                 </Link>

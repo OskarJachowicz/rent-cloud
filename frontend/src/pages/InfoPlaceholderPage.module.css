@@ -88,6 +88,37 @@
     text-underline-offset: 0.2em;
 }
 
+.reportTemplate {
+    width: min(100%, 42rem);
+    margin-top: 1.5rem;
+    text-align: left;
+}
+
+.reportTemplate pre {
+    overflow-x: auto;
+    border: 1px solid #d7dbe4;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    color: #20242d;
+    font: inherit;
+    line-height: 1.8;
+    padding: 1rem 1.25rem;
+    white-space: pre-wrap;
+}
+
+.copyButton {
+    border-radius: 999px;
+    background: #0f5fbf;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.7rem 1.2rem;
+}
+
+.copyMessage {
+    min-height: 1.5em;
+    margin: 0.5rem 0 0;
+}
+
 .backLink {
     margin-top: 0.5rem;
     color: #0f5fbf;
