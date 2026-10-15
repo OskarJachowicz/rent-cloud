@@ -27,10 +27,49 @@
     font-size: 1.1rem;
 }
 
+.intro {
+    max-width: 48rem;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.sections {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    width: min(100%, 72rem);
+    margin-top: 1.5rem;
+    text-align: left;
+}
+
+.section {
+    border: 1px solid #d7dbe4;
+    border-radius: 0.9rem;
+    background: #ffffff;
+    padding: 1.4rem;
+}
+
+.section h2 {
+    margin: 0 0 0.6rem;
+    color: #162234;
+    font-size: 1.15rem;
+}
+
+.section p {
+    margin: 0;
+    line-height: 1.65;
+}
+
 .backLink {
     margin-top: 0.5rem;
     color: #0f5fbf;
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 0.2em;
+}
+
+@media (max-width: 760px) {
+    .sections {
+        grid-template-columns: 1fr;
+    }
 }

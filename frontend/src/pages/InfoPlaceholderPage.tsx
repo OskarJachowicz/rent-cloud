@@ -4,21 +4,44 @@ import Footer from '../components/Footer';
 import Header from '../components/Header';
 import styles from './InfoPlaceholderPage.module.css';
 
-const pages: Record<string, string> = {
-    about: 'O nas',
-    careers: 'Kariera',
-    contact: 'Kontakt',
-    terms: 'Regulamin',
-    privacy: 'Polityka prywatności',
-    help: 'Centrum pomocy',
-    report: 'Zgłoś problem',
+type InfoPageContent = {
+    title: string;
+    intro?: string;
+    sections?: { heading: string; body: string }[];
+};
+
+const pages: Record<string, InfoPageContent> = {
+    about: {
+        title: 'O nas',
+        intro: 'RentCloud łączy oferty nieruchomości na wynajem z narzędziami, które pomagają gościom i gospodarzom ustalić szczegóły pobytu.',
+        sections: [
+            {
+                heading: 'Znajdź miejsce dla siebie',
+                body: 'Przeglądaj oferty według miasta, terminu i liczby gości. Zdjęcia, oceny i opis pomagają porównać dostępne miejsca przed rezerwacją.',
+            },
+            {
+                heading: 'Ustal szczegóły pobytu',
+                body: 'Wybierz termin i liczbę gości, wyślij prośbę o rezerwację i skontaktuj się z gospodarzem przez wiadomości. Zapisuj interesujące oferty na liście ulubionych.',
+            },
+            {
+                heading: 'Zarządzaj ofertami',
+                body: 'Gospodarze mogą publikować i aktualizować oferty, dodawać zdjęcia, przeglądać kalendarz oraz odpowiadać na prośby o rezerwację.',
+            },
+        ],
+    },
+    careers: { title: 'Kariera' },
+    contact: { title: 'Kontakt' },
+    terms: { title: 'Regulamin' },
+    privacy: { title: 'Polityka prywatności' },
+    help: { title: 'Centrum pomocy' },
+    report: { title: 'Zgłoś problem' },
 };
 
 export default function InfoPlaceholderPage() {
     const { slug } = useParams();
-    const title = slug ? pages[slug] : undefined;
+    const page = slug ? pages[slug] : undefined;
 
-    if (!title) {
+    if (!page) {
         return (
             <div className="page-shell">
                 <Header variant="app" />
@@ -38,8 +61,20 @@ export default function InfoPlaceholderPage() {
             <Header variant="app" />
             <main className={styles.content}>
                 <p className={styles.eyebrow}>RentCloud</p>
-                <h1>{title}</h1>
-                <p className={styles.message}>Ta strona jest w przygotowaniu.</p>
+                <h1>{page.title}</h1>
+                {page.intro ? <p className={styles.intro}>{page.intro}</p> : null}
+                {page.sections ? (
+                    <div className={styles.sections}>
+                        {page.sections.map((section) => (
+                            <section className={styles.section} key={section.heading}>
+                                <h2>{section.heading}</h2>
+                                <p>{section.body}</p>
+                            </section>
+                        ))}
+                    </div>
+                ) : (
+                    <p className={styles.message}>Ta strona jest w przygotowaniu.</p>
+                )}
                 <Link className={styles.backLink} to="/">
                     Wróć do odkrywania
                 </Link>
