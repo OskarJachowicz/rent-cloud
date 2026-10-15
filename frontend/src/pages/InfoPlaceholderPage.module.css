@@ -60,6 +60,14 @@
     line-height: 1.65;
 }
 
+.sectionLink {
+    display: inline-block;
+    margin-top: 0.9rem;
+    color: #0f5fbf;
+    font-weight: 700;
+    text-underline-offset: 0.2em;
+}
+
 .backLink {
     margin-top: 0.5rem;
     color: #0f5fbf;

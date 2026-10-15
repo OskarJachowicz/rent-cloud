@@ -7,7 +7,11 @@ import styles from './InfoPlaceholderPage.module.css';
 type InfoPageContent = {
     title: string;
     intro?: string;
-    sections?: { heading: string; body: string }[];
+    sections?: {
+        heading: string;
+        body: string;
+        links?: { label: string; to: string }[];
+    }[];
 };
 
 const pages: Record<string, InfoPageContent> = {
@@ -43,7 +47,26 @@ const pages: Record<string, InfoPageContent> = {
             },
         ],
     },
-    contact: { title: 'Kontakt' },
+    contact: {
+        title: 'Kontakt',
+        intro: 'Wybierz kanał odpowiedni do sprawy. Pytania dotyczące konkretnej oferty najlepiej kierować bezpośrednio do jej gospodarza.',
+        sections: [
+            {
+                heading: 'Oferta i rezerwacja',
+                body: 'Skorzystaj z wiadomości, aby porozmawiać z gospodarzem o szczegółach pobytu lub istniejącej rezerwacji.',
+                links: [{ label: 'Przejdź do wiadomości', to: '/messages' }],
+            },
+            {
+                heading: 'Problem z aplikacją',
+                body: 'Opisz, co się stało, na jakiej stronie i jakie kroki poprzedziły problem. Nie umieszczaj w zgłoszeniu hasła ani danych płatniczych.',
+                links: [{ label: 'Jak zgłosić problem', to: '/pages/report' }],
+            },
+            {
+                heading: 'Kontakt z operatorem',
+                body: 'Publiczny adres e-mail i telefon operatora nie są jeszcze skonfigurowane. Uzupełnimy tę sekcję po potwierdzeniu danych kontaktowych.',
+            },
+        ],
+    },
     terms: { title: 'Regulamin' },
     privacy: { title: 'Polityka prywatności' },
     help: { title: 'Centrum pomocy' },
@@ -82,6 +105,11 @@ export default function InfoPlaceholderPage() {
                             <section className={styles.section} key={section.heading}>
                                 <h2>{section.heading}</h2>
                                 <p>{section.body}</p>
+                                {section.links?.map((link) => (
+                                    <Link className={styles.sectionLink} key={link.to} to={link.to}>
+                                        {link.label}
+                                    </Link>
+                                ))}
                             </section>
                         ))}
                     </div>
