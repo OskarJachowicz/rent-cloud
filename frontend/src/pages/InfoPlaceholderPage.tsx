@@ -29,7 +29,20 @@ const pages: Record<string, InfoPageContent> = {
             },
         ],
     },
-    careers: { title: 'Kariera' },
+    careers: {
+        title: 'Kariera',
+        intro: 'Rozwijamy RentCloud — narzędzie do wyszukiwania ofert, obsługi rezerwacji i komunikacji między gośćmi a gospodarzami.',
+        sections: [
+            {
+                heading: 'Aktualne oferty',
+                body: 'Obecnie nie publikujemy ogłoszeń o pracę. Jeśli pojawią się otwarte stanowiska, opiszemy tutaj zakres obowiązków, wymagania i sposób aplikacji.',
+            },
+            {
+                heading: 'Co rozwijamy',
+                body: 'Pracujemy nad wyszukiwaniem nieruchomości, wygodnym procesem rezerwacji oraz narzędziami dla gospodarzy. To obszary, w których będą pojawiać się przyszłe role.',
+            },
+        ],
+    },
     contact: { title: 'Kontakt' },
     terms: { title: 'Regulamin' },
     privacy: { title: 'Polityka prywatności' },
