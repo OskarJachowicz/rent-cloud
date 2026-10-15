@@ -159,7 +159,36 @@ const pages: Record<string, InfoPageContent> = {
             },
         ],
     },
-    help: { title: 'Centrum pomocy' },
+    help: {
+        title: 'Centrum pomocy',
+        intro: 'Odpowiedzi na najczęstsze pytania o wyszukiwanie ofert, rezerwacje i korzystanie z konta.',
+        sections: [
+            {
+                heading: 'Jak znaleźć ofertę?',
+                body: 'Wybierz miasto, daty pobytu i liczbę gości, a następnie użyj kategorii lub filtrów. Na karcie oferty otwórz szczegóły, aby sprawdzić opis, zdjęcia, cenę, limit gości i oceny.',
+            },
+            {
+                heading: 'Jak działa rezerwacja?',
+                body: 'W szczegółach oferty wybierz daty i liczbę gości, a potem wyślij prośbę. Do czasu odpowiedzi gospodarza rezerwacja ma status oczekującej. Po potwierdzeniu znajdziesz ją na liście rezerwacji.',
+                links: [{ label: 'Otwórz rezerwacje', to: '/reservations' }],
+            },
+            {
+                heading: 'Jak napisać do gospodarza?',
+                body: 'Otwórz Wiadomości, aby przejść do rozmowy dotyczącej oferty lub rezerwacji. Nie wysyłaj w wiadomościach haseł ani danych kart płatniczych.',
+                links: [{ label: 'Otwórz wiadomości', to: '/messages' }],
+            },
+            {
+                heading: 'Jak zarządzać ofertą?',
+                body: 'Konto gospodarza pozwala dodawać i edytować oferty, zarządzać zdjęciami, sprawdzać kalendarz oraz odpowiadać na prośby o rezerwację. Opcje te są dostępne po przyznaniu roli gospodarza.',
+                links: [{ label: 'Przejdź do panelu gospodarza', to: '/host' }],
+            },
+            {
+                heading: 'Nie możesz skorzystać z funkcji?',
+                body: 'Sprawdź, czy jesteś zalogowany i czy konto ma odpowiednią rolę. Jeśli strona nadal nie działa, opisz kroki prowadzące do problemu na stronie zgłoszeń.',
+                links: [{ label: 'Zgłoś problem', to: '/pages/report' }],
+            },
+        ],
+    },
     report: { title: 'Zgłoś problem' },
 };
 
