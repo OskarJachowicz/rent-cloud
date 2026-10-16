@@ -1,19 +1,20 @@
-import { useEffect, useState, type ReactElement } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactElement } from 'react';
 import { createBrowserRouter, Navigate, RouterProvider, useLocation } from 'react-router-dom';
-import AdminPanelPage from './pages/AdminPanelPage';
-import Home from './pages/Home';
-import AuthPage from './pages/AuthPage';
-import CreatePropertyPage from './pages/CreatePropertyPage';
-import EditPropertyPage from './pages/EditPropertyPage';
-import FavoritesPage from './pages/FavoritesPage';
-import HostPanelPage from './pages/HostPanelPage';
-import InfoPlaceholderPage from './pages/InfoPlaceholderPage';
-import MessagesPage from './pages/MessagesPage';
-import PropertyDetailsPage from './pages/PropertyDetailsPage';
-import ReservationsPage from './pages/ReservationsPage';
-import SettingsPage from './pages/SettingsPage';
 import { userApi } from './features/user/services/userApi';
 import { getJwtToken } from './lib/authToken';
+
+const AdminPanelPage = lazy(() => import('./pages/AdminPanelPage'));
+const Home = lazy(() => import('./pages/Home'));
+const AuthPage = lazy(() => import('./pages/AuthPage'));
+const CreatePropertyPage = lazy(() => import('./pages/CreatePropertyPage'));
+const EditPropertyPage = lazy(() => import('./pages/EditPropertyPage'));
+const FavoritesPage = lazy(() => import('./pages/FavoritesPage'));
+const HostPanelPage = lazy(() => import('./pages/HostPanelPage'));
+const InfoPlaceholderPage = lazy(() => import('./pages/InfoPlaceholderPage'));
+const MessagesPage = lazy(() => import('./pages/MessagesPage'));
+const PropertyDetailsPage = lazy(() => import('./pages/PropertyDetailsPage'));
+const ReservationsPage = lazy(() => import('./pages/ReservationsPage'));
+const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 
 const router = createBrowserRouter([
   {
@@ -95,7 +96,11 @@ const router = createBrowserRouter([
 ]);
 
 export default function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <Suspense fallback={<div style={{ padding: '2rem', textAlign: 'center' }}>Ładowanie strony...</div>}>
+      <RouterProvider router={router} />
+    </Suspense>
+  );
 }
 
 type RoleRouteProps = {
